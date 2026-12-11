@@ -21,7 +21,7 @@ High-performance computing (HPC) is no different. Research institutes and univer
 
 **SC26 (Supercomputing 2026)**, held in Chicago last November, was a chance to see this shift up close. The slogan of this flagship HPC event was "HPC Unites," and across the show floor we could see HPC and AI infrastructure coming together.
 
-HyperAccel took part in the event with a booth. Over three days of conversations with visitors, we heard firsthand what people in HPC expect from an AI inference chip. This post shares what we saw and learned while running the booth.
+HyperAccel took part in the event as well. Over three days of conversations with visitors, we heard firsthand what people in HPC expect from an AI inference chip. This post shares what we saw and learned while running the booth.
 
 **💡 This post is for you if you:**
 
@@ -73,8 +73,6 @@ On November 18, the second day of the exhibition, HyperAccel CFO Joonyeon Kim to
 The message was the talk's subtitle: "More Tokens. Less Power. Lower Cost." As inference becomes the center of AI computing, power has become what holds data centers back, so the yardstick for infrastructure should be tokens per watt and per dollar. HyperAccel's LPU uses LPDDR5X instead of HBM to deliver large memory capacity and high inference efficiency within 250W, and in internal benchmarks it produced up to 3.7x more tokens per watt and per dollar than a current GPU server.
 
 BERTHA is a PCIe card that plugs into standard servers, and with an OpenAI-compatible API and vLLM, existing services can move over as they are. HyperAccel is also working with Lablup to run LPU and GPU workloads side by side on one platform in Backend.AI. The talk closed with a live inference demo from BERTHA servers running in Korea and a call for partners among server, cloud, and AI infrastructure companies.
-
-🎬 [To be added: link to the CFO talk and interview video]
 
 ### 2. BERTHA Live Demo: Real-Time Inference in Front of Visitors
 
