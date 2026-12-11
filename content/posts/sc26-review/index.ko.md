@@ -5,7 +5,6 @@ authors: ["Ryeowook Ko"]
 tags: ["conference", "SC26", "Supercomputing", "report", "LPU", "BERTHA"]
 categories: ["Conference Reports"]
 summary: "HyperAccel이 부스로 참가한 SC26의 현장 기록입니다. 행사장 분위기, 부스 운영기, 그리고 방문객들이 BERTHA에 대해 던진 질문과 답변을 정리했습니다."
-description: "SC26(Supercomputing 2026) 참여기입니다. HyperAccel 부스를 찾은 HPC·AI 인프라 관계자들이 LPU BERTHA에 대해 물었던 메모리, 성능, 냉각, 소프트웨어, 양산 관련 질문과 답변을 정리합니다."
 keywords: ["SC26", "Supercomputing 2026", "HPC", "LPU", "BERTHA", "AI 추론", "Legato"]
 cover:
   image: "images/sc26-cover.webp"

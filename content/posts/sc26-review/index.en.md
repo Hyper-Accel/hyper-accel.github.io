@@ -5,7 +5,6 @@ authors: ["Ryeowook Ko"]
 tags: ["conference", "SC26", "Supercomputing", "report", "LPU", "BERTHA"]
 categories: ["Conference Reports"]
 summary: "A field report from SC26, where HyperAccel exhibited with a booth. It covers the show floor, our talk and live demo, and the questions visitors asked about BERTHA, along with our answers."
-description: "A report from SC26 (Supercomputing 2026). It sums up the questions HPC and AI infrastructure professionals asked about the LPU BERTHA at the HyperAccel booth, covering memory, on-premises deployment, multi-chip scaling, software, and supply, and how HyperAccel answers them."
 keywords: ["SC26", "Supercomputing 2026", "HPC", "LPU", "BERTHA", "AI inference", "Legato"]
 cover:
   image: "images/sc26-cover.webp"
