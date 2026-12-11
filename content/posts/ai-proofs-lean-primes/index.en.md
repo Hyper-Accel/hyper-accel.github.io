@@ -9,39 +9,29 @@ cover:
 authors: [Jaeho Choi]
 tags: ["Lean4", "Math", "Formal Verification", "AI Agents", "Theorem Proving", "Mathlib", "Prime Numbers", "Continuous AI"]
 categories: ["Engineering Culture"]
-summary: "With AI agents and Lean 4, we proved the decimal normality of the Copeland–Erdős constant and formalized conditional results on the infinitude of Smarandache–Wellin primes."
-description: "A record of formalizing two concatenated-prime problems with AI agents and Lean 4. A complete proof, conditional theorems, recorded failures, and an axiom audit lead to the question of how to review code that AI writes."
+summary: "With AI agents and Lean 4, I proved the decimal normality of the Copeland–Erdős constant and formalized conditional results and refutations on the infinitude of Smarandache–Wellin primes."
+description: "What I learned formalizing two concatenated-prime problems with AI agents and Lean 4—and how complete proofs, conditional theorems, counterexamples, and axiom audits map back to reviewing AI-written production code."
 keywords: ["Lean 4", "formal verification", "AI agents", "Copeland–Erdős", "Smarandache–Wellin", "normal number", "Lean Blueprint", "axiom audit"]
 comments: true
 ---
 
-Hello, I am Jaeho Choi from the Compiler team at HyperAccel.
+Hi—I'm Jaeho Choi on the Compiler team at HyperAccel.
 
-What do you check when the Lean library containing a proof runs to 17 million lines?
+Suppose someone hands you a 17-million-line Lean library and says it proves a major theorem. Nobody is reading 17 million lines by hand, so what do you check? That question went live on November 20, 2026, when Levent Alpöge released a Lean proof of the Riemann Hypothesis (RH), reportedly built with AI assistance.[^news] The next day, the Lean Focused Research Organization (Lean FRO) and the Mathlib Initiative confirmed the 17-million-line scale and certified both statement and proof.[^rh] Instead of reading tactics, they checked the theorem statement against Mathlib's already-reviewed RH statement with two tools (Mathlib is Lean's community math library) and re-verified the exported proof using Lean and independent checkers.
 
-On November 20, 2026, Levent Alpöge released a proof of the Riemann Hypothesis (RH) as a Lean library. According to press reports, he built it with help from AI.[^news] The next day, the Lean Focused Research Organization (Lean FRO) and the Mathlib Initiative reported that the library comprised 17 million lines. Their joint statement certified the theorem's statement and proof.[^rh]
+That split sums up what Lean's kernel gives you. Under your definitions and axioms, the kernel checks that a proof term has the type of the declared proposition. Full stop. It has no idea whether that proposition says what you meant.
 
-They compared the theorem's statement against the reviewed version in Mathlib using two tools, then rechecked the exported proof with Lean and independent checkers. Mathlib is the mathematics library maintained by the Lean community.
-
-Lean's kernel checks that a proof term has the type of the declared proposition under the given definitions and axioms. A person still needs to check that the proposition captures the intended claim. The code below comes from two Lean 4 and Mathlib repositories. Some excerpts omit proof bodies or the context needed to run them.
-
-I worked with AI agents on two problems that both start by writing out the primes in order. We proved decimal normality for the resulting real number. For the open question about prime terms in the resulting integer sequence, we obtained conditional results and counterexamples. The two projects show what the machine can check and where human review comes in.
+To test that boundary myself, I paired with AI agents in Lean 4 on two problems built from the exact same sequence (`2, 3, 5, 7, 11, …`): stick a decimal point in front and you get an eighty-year-old theorem (decimal normality of the Copeland–Erdős constant); read the prefixes as integers and you hit an open conjecture (infinitude of Smarandache–Wellin primes). All Lean snippets below are trimmed excerpts from those two repositories, omitting some proof bodies and surrounding context.
 
 ---
 
-## A Proof Carried to the End: 0.2357111317…
+## A Proof All the Way to QED: 0.2357111317…
 
-### Concatenated Primes and String Search
+### Normality as string search, and types as API contracts
 
-Write the primes in order after a decimal point and you get `0.2357111317192329…`, the Copeland–Erdős constant. In 1946, Copeland and Erdős proved that it is normal in base ten. [1946 paper](https://doi.org/10.1090/S0002-9904-1946-08657-7)
+Put the primes after a decimal point and you get `0.2357111317192329…`, which Copeland and Erdős proved **normal in base ten** in their [1946 paper](https://doi.org/10.1090/S0002-9904-1946-08657-7). Think of it as substring search: for every non-empty pattern of length $k$, count its occurrences in the first $M$ digits (counting overlaps, so `11` appears twice in `111`) and divide by $M$. If that ratio converges to $10^{-k}$ as $M \to \infty$ for every $k > 0$ and every pattern, the number is normal.
 
-Think of normality as a string search. For every digit pattern of positive length $k$, count its occurrences within the first $M$ digits and divide by $M$. Count overlaps too. The pattern `11` occurs twice in `111`. The number is normal in base ten if, for every such pattern, the ratio tends to $10^{-k}$ as $M \to \infty$.
-
-We used a classical theorem to test how much of the proof process we could delegate to AI agents. We wanted to know what to specify upfront and what to check before accepting their work.
-
-### The Specification Is the Contract
-
-Lean represents a base-$b$ digit as `Fin b`, the integers from 0 through $b-1$, and a proposition as `Prop`. In the definition below, `d` is the digit stream and `w` is a pattern of length `k`. The expression `Tendsto … atTop (𝓝 …)` says that the ratio converges to the specified value as $M$ grows.
+I started with a classical theorem to see how much of the work I could hand off to AI agents and where I had to lock things down first. In Lean, a base-$b$ digit is `Fin b` ($0$ through $b-1$), a proposition is `Prop`, `d` is a digit stream, `w` is a pattern of length `k`, and `Tendsto … atTop (𝓝 …)` states convergence as $M$ grows:
 
 ~~~lean
 def NormalDigits {b : ℕ} (d : ℕ → Fin b) : Prop :=
@@ -51,7 +41,7 @@ def NormalDigits {b : ℕ} (d : ℕ → Fin b) : Prop :=
       atTop (𝓝 (1 / (b : ℝ) ^ k))
 ~~~
 
-`NormalInBase` states that a real number `x` lies in $[0,1)$ and that its standard base-$b$ expansion is normal. The contract is the type after the colon in the `theorem` declaration, `NormalInBase 10 copelandErdos`. The line below it calls the lemmas that prove the theorem.
+The top-level theorem asserts that `copelandErdos` lies in $[0, 1)$ and its standard base-10 expansion satisfies `NormalDigits`:
 
 ~~~lean
 def NormalInBase (b : ℕ) [NeZero b] (x : ℝ) : Prop :=
@@ -63,38 +53,21 @@ theorem copelandErdos_normal : NormalInBase 10 copelandErdos :=
   normalInBase_of_normalDigits (by decide) _ (normalDigits_primeDigits 10 (by decide))
 ~~~
 
-For a developer, the type signature is an API contract. The proof map lists four things to check in the final statement. [Proof map](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/docs/proof-map.md)
+Treat everything after the colon as an API contract. To be sure it didn't quietly prove something weaker, four things have to hold: overlapping hits count, the denominator is the full prefix length $M$, convergence holds across *all* prefix lengths (including mid-prime cuts like `23571`, not just clean boundaries like `2357`), and the digits are the real number's actual standard decimal expansion.
 
-- Does it count overlapping occurrences?
-- Is the denominator the full prefix length $M$?
-- Does the limit hold as $M$ runs through all prefix lengths, including cuts inside a prime?
-- Does it use the standard decimal expansion of the actual real number?
-
-The prefix `2357` ends at a prime boundary. The prefix `23571` includes just the first digit of the next prime, 11. The proof must cover cuts like the second one as $M \to \infty$.
-
-### Fix the Contract Before Delegating
+### Freezing contracts before delegating
 
 ![Copeland–Erdős proof map, from exceptional digits through arbitrary prefixes to the standard decimal expansion.](images/copeland-erdos-proof-map.en.webp#wide "Exceptional digit share → arbitrary prefixes → standard expansion (f6652f9)")
 
-A fourth-moment bound shows that digit strings with substantially off-target pattern frequencies are rare. Chebyshev's lower bound gives a lower bound on the total number of digits, which lets us show that the share of digits in exceptional blocks tends to zero. Bertrand's postulate helps show that the next prime block is short compared with the prefix so far. Those are the two Mathlib results marked in the figure. [Full-size image](images/copeland-erdos-proof-map.en.webp) · [Proof map source](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/docs/proof-map.md)
+A fourth-moment bound shows badly skewed digit blocks are rare; Chebyshev's lower bound floors the total digit count so exceptional digits shrink to share zero; and Bertrand's postulate bounds the next prime's length against the prefix so convergence lifts from prime boundaries to arbitrary $M$. Chebyshev and Bertrand are the two results reused from Mathlib.
 
-The design agent worked out the paper proof and the hypotheses and quantifiers for each declaration. The implementation agent translated one module at a time into Lean.[^models] A person decided what to prove and what would count as complete.
+We split design from implementation: a design agent worked out the paper proof, hypotheses, and quantifiers, while an implementation agent filled in one module at a time under **frozen theorem contracts** it couldn't weaken without contract review.[^models] I owned the target and acceptance bar (build, axiom audit, paper-proof diff). Local counting modules went smoothly; boundary transitions like lifting prime boundaries to all prefixes got checked directly against the paper proof.
 
-The implementation agent received a file and a fixed theorem contract. Adding hypotheses, weakening conclusions, or changing definitions would require revisiting that contract. Completion required a Lean build, an axiom audit, and a comparison of the definitions with the paper proof. We delegated the counting of exceptional words and checked the conditions for extending convergence from prime boundaries to arbitrary prefixes separately. [Implementation plan](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/docs/implementation-plan.md) · [Final verification record](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/docs/verification-complete.md)
+### A backwards API (`Real.ofDigits` ↔ `Real.digits`) and testing the auditor
 
-### Pitfall One: An API Pointing the Wrong Way
+Two very programmer-shaped snags showed up near the end. First, we had proved normality for the prime digit stream, whereas `NormalInBase` talks about `Real.digits copelandErdos 10`. Mathlib gives `Real.ofDigits_digits` (`ofDigits (digits x b) = x`), not the reverse `Real.digits (Real.ofDigits d) b = d`—because even in $[0, 1)$, `0.24999… = 0.25000…` and the standard expansion forbids an infinite tail of 9s. Just like serialization, `decode (encode x) = x` doesn't guarantee `encode (decode s) = s`. Because zeros recur arbitrarily far out in any normal stream, proving `digits_copelandErdos` (`Real.digits copelandErdos 10 = Digits.primeDigits 10 (by decide)`) closed the gap.
 
-The last step had a snag. What had been proved so far was the normality of a digit stream. The final statement is about the standard decimal expansion of the real number `copelandErdos`. Connecting the two requires "if you build a real number from a digit stream and read its expansion back, you get the original stream."
-
-Mathlib's `Real.ofDigits_digits` gives `ofDigits (digits x b) = x`. The reverse, `Real.digits (Real.ofDigits d) b = d`, needs an extra condition. Even inside $[0,1)$, `0.24999…` and `0.25000…` denote the same number. The standard expansion uses the representation without an infinite tail of 9s.
-
-The same issue comes up in serialization. `decode (encode x) = x` and `encode (decode s) = s` have separate contracts. In a normal digit stream, zeros recur arbitrarily far out, so reading back the standard expansion recovers the original digit stream. The theorem `digits_copelandErdos` establishes `Real.digits copelandErdos 10 = Digits.primeDigits 10 (by decide)`. [RealBridge implementation](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/CopelandErdos/Normality/RealBridge.lean#L34-L66)
-
-### Pitfall Two: The Checker Needs Checking Too
-
-An `axiom` declaration makes a proposition available as a premise without a proof. The kernel still checks the types of proof terms that rely on it. We audited the axioms each declaration actually depends on.
-
-The excerpt starts by reading Lean's environment and ends at the failure check. `collectAxioms` follows dependencies transitively. If the audit finds an axiom outside its allowlist, `throwError` fails the command. A separate inventory check verifies that the root module and the audit import the complete library source list. [Audit source](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/CopelandErdosAudit.lean#L45-L69) · [Inventory check](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/scripts/check_lean_inventory.py)
+Second, a Lean `axiom` introduces an unproved premise and the kernel still type-checks everything built on it. So `CopelandErdosAudit.lean` walks every module, runs `collectAxioms` transitively, and fails with `throwError` if anything outside Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`) appears:
 
 ~~~lean
 let env ← getEnv
@@ -121,31 +94,17 @@ unless bad.isEmpty do
     {indentD (MessageData.joinSep bad.toList Format.line)}"
 ~~~
 
-We added a temporary private axiom, `auditCoverageProbe`, and a theorem that used it. The audit flagged both declarations by name and exited with status 1. In Lean 4.35, an ordinary `import` does not expose private declarations, so the audit loads each source with `import all`. [Negative test record](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/docs/verification-m0-m1a.md#L40-L53)
+We tested the auditor by planting a temporary private axiom (`auditCoverageProbe`) and a theorem using it—and discovered that in Lean 4.35, a plain `import` hides private declarations! Switching the audit file to `import all` and adding a separate inventory check across all 23 library files made the probe fail with exit code 1 naming both declarations. On the real build, all 23 library files and the root module came back clean with `[Quot.sound, Classical.choice, propext]`.
 
-The final verification output was:
-
-~~~text
-Lean inventory passed: 23 library source(s), root and audit connected
-Axiom audit passed: 24 modules, 472 declarations; axioms: [Quot.sound, Classical.choice, propext]
-Build completed successfully (2895 jobs).
-~~~
-
-The audit covered 23 library sources and the root module. It counted 472 declarations, including private lemmas and declarations generated by Lean. The 2,895 build jobs include Mathlib dependencies. [Final verification log](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/docs/verification-complete.md#L24-L52)
-
-### From Digit Frequencies to Prime Prefixes
-
-The first project proves decimal normality for the Copeland–Erdős constant. Now read the same prime prefixes as integers and ask when the prefixes themselves are prime. Even on an open problem, we can record exactly what we managed to verify.
+That closed the real-number side. Drop the decimal point and read the same primes as integers, and the story flips completely.
 
 ---
 
-## The Same Primes, a Problem Nobody Has Solved: 2, 23, 235, 2357
+## Same Primes, Open Problem: 2, 23, 235, 2357
 
-### How Many of the Concatenations Are Prime?
+### Are infinitely many of them prime?
 
-Concatenate the primes again, but this time read each step as an integer: 2, 23, 235, 2357, 235711, and so on. This is the Smarandache–Wellin sequence. Whether infinitely many of its terms are prime is still unknown.
-
-`W n` concatenates the first `n` primes. To compute `W (n+1)`, shift the existing digits by the length of the next prime and add that prime. Appending 5 to 23 gives $23 \times 10 + 5 = 235$. The quantifiers and inequality in `SWInfinitude` say that beyond any index `N`, there is another prime term.
+Concatenating primes as integers gives `2, 23, 235, 2357, 235711, …`—the **Smarandache–Wellin sequence**. Whether infinitely many terms are prime is open, much like the infinitude of [Mersenne primes](https://www.mersenne.org/primes/). `W (n + 1)` shifts `W n` left by the next prime's digit length and adds it ($23 \times 10 + 5 = 235$), and `SWInfinitude` says another prime term appears past every index `N`:
 
 ~~~lean
 noncomputable def W : ℕ → ℕ
@@ -155,28 +114,17 @@ noncomputable def W : ℕ → ℕ
 def SWInfinitude : Prop := ∀ N : ℕ, ∃ n : ℕ, N < n ∧ (W n).Prime
 ~~~
 
-Entry A046035 of the On-Line Encyclopedia of Integer Sequences (OEIS) lists prime terms at indices 1, 2, 4, 128, 174, 342, 435, and 1429. MathWorld’s probable-prime search table, dated November 29, 2025 for this sequence, reports no new candidate through index 4 million. Separately, the research plan's probabilistic model puts the cumulative expected number of additional prime terms at about one by the time the index reaches the scale of $10^{10}$–$10^{12}$. We used computation to check distributional assumptions. [OEIS A046035](https://oeis.org/A046035) · [MathWorld search table](https://mathworld.wolfram.com/IntegerSequencePrimes.html) · [Research plan §2](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/docs/research-plan.md#L19-L33)
+Entry [A046035](https://oeis.org/A046035) in the On-Line Encyclopedia of Integer Sequences (OEIS) lists only eight prime indices: 1, 2, 4, 128, 174, 342, 435, and 1429. [MathWorld's probable-prime table](https://mathworld.wolfram.com/IntegerSequencePrimes.html) (dated November 29, 2025) reports no new candidates through index 4 million, and a separate probabilistic model in our research plan puts the expected wait for one more prime around index $10^{10}$–$10^{12}$. We dropped brute-force search and used computation only to check distributional assumptions.
 
-### What to Build When You Can't Prove It
-
-Whether infinitely many Mersenne numbers are prime is also open. For the Smarandache–Wellin conjecture, we set four goals that would let us record partial results and failed approaches. [List of Mersenne primes](https://www.mersenne.org/primes/)
-
-1. A Lean formalization of the definition, the recurrence, and the congruence structure
-2. Several proof strategies, each with a precise statement of its key open lemma
-3. Conditional theorems under explicitly stated hypotheses
-4. A record of failed strategies, counterexamples, and logical gaps
-
-The measure of progress changed too:
+When you can't close the theorem, you change the deliverables: (1) formalized definitions, recurrences, and congruences, (2) crisp statements of each strategy's open lemmas, (3) conditional theorems under named hypotheses, and (4) a record of dead ends and counterexamples.
 
 > Progress is judged by shrinking external hypotheses, resolving open implications, and ruling out wrong strategies, more than by the number of theorems.
 
-The research plan asks which distribution estimates a proof would need and then checks whether they could follow from the Riemann Hypothesis or its generalizations. At that stage, the project had established no implication from the Riemann Hypothesis to the infinitude conjecture. [Research plan §4](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/docs/research-plan.md#L45-L57)
+Our research plan also checked whether the distribution estimates we'd need could come from RH or its generalizations; as of the plan's record, we found no implication to `SWInfinitude`.
 
-### Give Your Assumptions Names
+### Naming assumptions—and watching Lean kill a bad one
 
-Lean can state an open proposition with `def … : Prop`, as we did with `SWInfinitude`. A conditional theorem takes its assumptions as explicit arguments. We record the status of open lemmas in the ledger. For proved library theorems, the project bans both new axioms and `sorry`, which stands in for a proof term. [Lemma ledger](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/docs/lemma-ledger.md) · [Repository rules](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/AGENTS.md)
-
-Fix an integer $m \ge 2$ coprime to 10. `IntervalOneRuns m` says that for every sufficiently large natural number $x$, the interval $[x,3x]$ contains $m$ consecutive primes that each leave remainder 1 modulo $m$. `IntervalOneRunsAll` requires this for every such $m$. The project's literature review derives the interval claim from the counting step in the proof of Maynard's Theorem 3.3. The Lean theorem takes the hypothesis as its first argument, `h`. The excerpt leaves out the theorem's proof body. [Lean interval hypothesis](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/SmarandacheWellin/Interval.lean#L111-L123) · [Literature review and derivation](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/docs/literature/2026-11-11-maynard-general-q1.md)
+We banned both `sorry` and new axioms in proved library theorems. Unproved hypotheses live as named `def … : Prop` arguments passed explicitly into conditional theorems. For example, fix $m \ge 2$ coprime to 10: `IntervalOneRuns m` asserts that for every sufficiently large $x$, $[x, 3x]$ contains $m$ consecutive primes all $\equiv 1 \pmod m$, and `IntervalOneRunsAll` asks for this across every such $m$. Our [literature review](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/docs/literature/2026-11-11-maynard-general-q1.md) derives it from the counting step in Maynard's Theorem 3.3 proof. Pass it in as `h`, and Lean proves infinitely many `W n` avoid any finite prime set `S`:
 
 ~~~lean
 /-- Assumption: `IntervalOneRuns m` for every `m ≥ 2` coprime to `10`. -/
@@ -189,26 +137,16 @@ theorem avoid_finset_of_intervalOneRunsAll
     ∃ n : ℕ, N < n ∧ ∀ q ∈ S, ¬ q ∣ W n
 ~~~
 
-Under this hypothesis, the theorem says that for any finite set of primes `S`, infinitely many terms are divisible by no element of `S`. Because the hypothesis appears in the signature, a reader can tell at a glance what is proved and what is borrowed.
-
-### A True Theorem on a False Hypothesis
-
-To handle sets of three primes, I introduced a window condition, `WindowBlocks3 q r s` (WB3). Take the consecutive primes 7, 11, and 13. The adjacent pairs give `B n = 711` and `B (n+1) = 1113`, and all three give `B3 n = 71113`. The condition says that we can find arbitrarily large starting indices `n` where none of `q`, `r`, or `s` divides any of these three blocks. The conditional theorem `avoid_three_of_windowBlocks3` takes WB3 as an input. Its proof passed the build and axiom audit.
-
-In the same pull request (PR), we proved that WB3 fails whenever one of `q`, `r`, or `s` is 3. Since powers of ten leave remainder 1 modulo 3, a concatenated block has the same remainder as the sum of its primes. Each prime other than 3 has remainder 1 or 2. If adjacent remainders differ, their sum is a multiple of 3. If all three agree, the sum of the three is a multiple of 3. In the example, 711 is divisible by 3. [PR #11](https://github.com/Maokami/smarandache-wellin-lean/pull/11)
-
-The Lean lemma guarantees a multiple of 3 among the three blocks for $n \ge 3$. At $n=0$, the blocks 23, 35, and 235 are each leave a nonzero remainder modulo 3. The obstruction for $n \ge 3$ rules out the arbitrarily large indices WB3 requires. Here is the refutation's type. [Obstruction and refutation proofs](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/SmarandacheWellin/Avoid.lean#L392-L422)
+The catch: **Lean happily type-checks a conditional theorem whose premise is false.** To tackle 3-prime sets, I introduced `WindowBlocks3 q r s` (WB3): for consecutive primes like 7, 11, 13, form `B n = 711`, `B (n + 1) = 1113`, and `B3 n = 71113`, and assume arbitrarily large `n` exist where none of `q`, `r`, `s` divides any of those three blocks. `avoid_three_of_windowBlocks3` passed both build and axiom audit—and then in the very same [pull request (PR #11)](https://github.com/Maokami/smarandache-wellin-lean/pull/11), we proved WB3 fails whenever 3 is in `{q, r, s}`. Base-10 concatenation mod 3 is just addition, and primes $\ne 3$ are $\equiv 1$ or $2 \pmod 3$: differing neighbors give a pair divisible by 3 (`711`), matching remainders give a triple divisible by 3. At $n = 0$, 23, 35, and 235 escape 3, but our Lean lemma forces a multiple of 3 for every $n \ge 3$, killing the "arbitrarily large $n$" clause. We dropped WB3 as a general 3-prime strategy:
 
 ~~~lean
 theorem not_windowBlocks3_of_three {q r s : ℕ}
     (h3 : 3 = q ∨ 3 = r ∨ 3 = s) : ¬ WindowBlocks3 q r s
 ~~~
 
-A proof term for a conditional theorem can type-check even when its premise is false. Since WB3 fails for sets containing 3, we discarded it as a strategy for arbitrary sets of three primes.
+### Dodging small primes isn't primality
 
-### Avoiding Primes Is Not Being Prime
-
-Take `S = {2, 3, 5}`. The product of the consecutive primes 7 and 11 is $7 \cdot 11 = 77$, a composite number that none of the primes in `S` divides. For any finite set of primes, pick two consecutive primes larger than every element of the set. The Lean definition `primePairProduct` describes this sequence. The excerpt gives the definition and two theorem statements.
+Avoiding every finite prime set doesn't imply primality either. To dodge `S = {2, 3, 5}`, take $7 \cdot 11 = 77$. In Lean, `primePairProduct` multiplies consecutive primes: every term is composite, yet it avoids every finite set `S`. So for arbitrary sequences, finite-set avoidance alone never yields primes (whether extra structure in the Smarandache–Wellin sequence bridges that gap is a separate question).
 
 ~~~lean
 noncomputable def primePairProduct (n : ℕ) : ℕ :=
@@ -221,68 +159,50 @@ theorem primePairProduct_avoid_finset
     ∃ n : ℕ, N < n ∧ ∀ q ∈ S, ¬ q ∣ primePairProduct n
 ~~~
 
-Every term of this sequence is composite, and the sequence eventually avoids every finite set of primes. Finite-set avoidance alone therefore cannot imply primality for arbitrary sequences. Whether an additional property of the Smarandache–Wellin sequence can bridge that gap is a separate question. [Scope of the counterexample](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/blueprint/src/content.tex#L520-L531)
+Literature checks caught bugs outside Lean too: a worked example plugged `ε = 1` into Maynard's theorem, shrinking its range to $q \le 1$ and ruling out $q = 3$, alongside an unsourced exponent form. Because the kernel only guards what's inside Lean, our [lemma ledger](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/docs/lemma-ledger.md) tags each claim as conjecture, computational support, paper proof, Lean-checked, counterexample, or on hold.
 
-### Recording Errors Outside Lean
-
-A literature check caught an example that applied Maynard's theorem with `ε = 1`. At that value, the theorem's range restricts the modulus to $q \le 1$, excluding the example's $q=3$. We also found no source for a proposed exponent form in the works we reviewed. [Literature review](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/docs/literature/2026-11-05-shiu-bft-maynard.md)
-
-The ledger records the evidence for each statement as a conjecture, computational support, a paper proof, a Lean-checked result, a counterexample, or an item on hold. Claims supported by calculations retain that status in the ledger.
-
-### Blueprint and Continuous AI: Separate the Author from the Verifier
+### Blueprints and Continuous AI: separating authors from verifiers
 
 ![Smarandache–Wellin dependency graph showing conditional avoidance results and the open problems leading to the infinitude conjecture.](images/sw-blueprint-dep-graph.en.webp#wide "Blueprint dependencies (8d4c3a5, seven basic definitions omitted)")
 
-A Lean Blueprint connects theorems stated in prose to their Lean declarations. The figure omits seven basic definitions from the original 56 items. Teal marks results proved in Lean. The teal finite-set avoidance result (Q1) takes `IntervalOneRunsAll` as an explicit assumption. The orange Q1 asks for the result without that assumption. Q2 concerns the distribution of residues, and Q4 concerns ruling out products of large primes. The links among orange nodes show planned dependencies toward the infinitude conjecture. Dashed blue outlines mark named assumptions and dotted gray outlines mark literature results. Dashed arrows show dependencies of statements and solid arrows show dependencies of proofs. [Full-size image](images/sw-blueprint-dep-graph.en.webp) · [Conditional Q1](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/blueprint/src/content.tex#L701-L708) · [Open Q1, Q2, and Q4](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/blueprint/src/content.tex#L742-L785)
+A **Lean Blueprint** maps prose theorems directly to Lean declarations (the graph above omits seven basic definitions out of 56). Teal marks Lean-proved results—including conditional Q1, which takes `IntervalOneRunsAll` as input. Orange marks open goals: unconditional Q1, residue distribution (Q2), ruling out products of large primes (Q4), and planned links to the infinitude conjecture. Dashed blue borders are named assumptions, dotted gray borders are literature results, and dashed vs. solid arrows track statement vs. proof dependencies.
 
-Continuous Integration (CI) runs builds and checks when the code changes. In the Continuous AI workflows, agents write code and leave comments. The Lean kernel and CI judge the results using fixed rules.
-
-The lemma-search workflow is configured to open draft PRs. Merging into `main` requires passing status checks and one approval, with an administrator exception. The repository owner merged the five PRs opened by the agent. Its first trial run left only a progress comment because a sandbox tool was unavailable. The operations record treats the missing completion marker as a failed run. [Operations record and administrator exception](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/docs/tooling/2026-11-06-continuous-ai-adoption.md#L13-L34) · [#4](https://github.com/Maokami/smarandache-wellin-lean/pull/4) · [#11](https://github.com/Maokami/smarandache-wellin-lean/pull/11) · [#16](https://github.com/Maokami/smarandache-wellin-lean/pull/16) · [#23](https://github.com/Maokami/smarandache-wellin-lean/pull/23) · [#24](https://github.com/Maokami/smarandache-wellin-lean/pull/24)
-
-The Copeland–Erdős AI review workflow is triggered manually and showed zero public runs when checked on December 10, 2026. Its public CI builds the Lean library, audits axioms, checks the source inventory and combinatorics, and runs a public normality example. [Manual workflow history](https://github.com/Maokami/copeland-erdos-lean/actions/workflows/continuous-ai-proof-review.yml) · [Public CI](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/.github/workflows/ci.yml#L40-L59)
+Our automation kept authors and verifiers strictly separate. Continuous Integration (CI) runs the build and audits; Continuous AI agents only open draft PRs or leave review comments. On Smarandache–Wellin, I reviewed and merged five agent PRs, and when the first trial run stalled without a sandbox binary and left only a progress comment, our ops log failed it for lacking a completion marker. On Copeland–Erdős, public CI runs the build, axiom audit, inventory and combinatorics checks, and a normality example, while AI review stays manual-only.
 
 ---
 
-## From Mathematics to Production Code
+## Bringing It Back to Production Code
 
-### The Bottleneck Moved to Review
+### When agents write faster, review moves up a layer
 
-An earlier company post described what happened when agents opened PRs faster than people could review them. It proposed having reviewers focus on the plan (`plan.md`) and on new or changed tests, with the test suite exercising the implementation. [How we use AI]({{< ref "/posts/how-we-use-ai" >}})
-
-Lean checked that the proof terms had their declared types under the given definitions and axioms. Production tests and golden comparisons provide evidence about the cases they run. Our review focused on the meaning of the final statements, the named assumptions, and the audit results. In production, reviewers likewise need to check that the stated requirements and expected behavior match what the change is supposed to do.
-
-For a compiler optimization PR, a reviewer would first approve the supported inputs and the intended overflow behavior. CI would compare the optimized output with an independent reference implementation on ordinary and boundary inputs. Changes to expected results, test skips, or mocks would require separate approval. Regression checks would use the approved expectations.
+This maps straight onto our earlier post on [how we use AI at HyperAccel]({{< ref "/posts/how-we-use-ai" >}}): when agents open PRs faster than people can read diffs, human review shifts to `plan.md` and test changes while the test suite checks the implementation. Lean's kernel (deductive type-checking under definitions and axioms) and production tests/goldens (empirical evidence on exercised inputs) aren't the same guarantee, yet the human job matches. On a compiler optimization PR, you approve supported inputs and overflow semantics upfront, CI diffs optimized output against an independent reference on normal and edge inputs, and any change to expected outputs, test skips, or mocks requires separate approval.
 
 | In the Lean projects | In production code |
 |---|---|
-| Theorem statement (the type of `copelandErdos_normal`) | Specification, interface contract, or property to review |
-| Kernel type-checking of proof terms | Static type checks enforce type rules. Tests and golden comparisons give evidence for exercised cases |
-| Axiom audit (including private declarations) | Review skipped tests, mocks, and bypass paths |
-| Named hypothesis `def … : Prop` | State environmental assumptions and preconditions explicitly |
-| Conditional theorem that takes `WindowBlocks3` as an input | Test built on an assumption that fails in production |
-| Finite-set avoidance in `primePairProduct` | Test that checks only part of the requirement |
-| Open blueprint nodes and the ledger | Design document that tracks open issues |
-| Separate author and verifier, draft PRs | Permission boundaries for agents and human review of test changes |
+| Theorem statement (type of `copelandErdos_normal`) | Spec, interface contract, or property under review |
+| Kernel type-checking of proof terms | Static types enforce type rules; tests & goldens give evidence on exercised cases |
+| Axiom audit (including private declarations) | Auditing skipped tests, mocks, and bypass paths |
+| Vacuous premise (`WindowBlocks3`) & partial avoidance (`primePairProduct`) | Tests built on broken assumptions or checking half the requirement |
+| Open blueprint nodes & draft-only agent PRs | Design docs tracking open gaps; agent permission boundaries & test-change review |
 
-### Decide What Counts as a Reference
-
-In our chip verification post, the top-level golden is the reference output obtained by running the original model in PyTorch. A design and its reference model can agree when both implement the same flawed specification. A comparison against the PyTorch golden, which is independent of that specification, can reveal the discrepancy on the inputs exercised. [Ground truth in chip verification]({{< ref "/posts/chip-verification-ground-truth" >}})
-
-In Lean, the theorem statement is the machine-checkable contract. Whether it expresses the intended mathematical problem and whether its external hypotheses hold take separate review. For Copeland–Erdős, we checked the definitions against the paper proof. For Smarandache–Wellin, we checked assumptions against the literature and counterexamples.
+Our DV team made a parallel point in [ground truth in chip verification]({{< ref "/posts/chip-verification-ground-truth" >}}): top-level golden output comes from running the original model in PyTorch. If RTL and a reference model share a flawed spec, they'll match on the wrong answer; diffing against a PyTorch golden catches spec bugs on exercised inputs. In Lean, the equivalent outside check was diffing Copeland–Erdős definitions against the 1946 paper and testing Smarandache–Wellin hypotheses against the literature and counterexamples.
 
 ---
 
-## Closing
+## Wrapping Up
 
-In the first project, we proved decimal normality and audited the proof's axiom dependencies. In the second, we stated the infinitude conjecture and proved conditional results and counterexamples.
+From the same sequence of primes, one project closed a complete normality proof and the other mapped out conditional theorems, refutations, and open gaps. Whether you're looking at a 17-million-line Lean library or an overnight agent PR, trusting the result takes the same pairing: let deterministic checkers handle the mechanics, and keep human eyes on the spec, the assumptions, and the checker's own blind spots.
 
-Trusting an AI-written proof takes two checks. The machine checks the proof term against its declared type under the given definitions and axioms. A person checks that the statement captures the intended claim and examines the evidence for any remaining assumptions.
+## References & Reproduction
 
-To reproduce the results, check out the pinned commit in each repository and run `lake build` from its root. Run `lake env lean CopelandErdosAudit.lean` to rerun the Copeland–Erdős axiom audit. The Smarandache–Wellin conditional results are in `SmarandacheWellin/Interval.lean`, and the refutation is in `SmarandacheWellin/Avoid.lean`. [Copeland–Erdős `f6652f9`](https://github.com/Maokami/copeland-erdos-lean/tree/f6652f95faac01eee9f0693ecb0065cb1dd1a9a9) · [Smarandache–Wellin `8d4c3a5`](https://github.com/Maokami/smarandache-wellin-lean/tree/8d4c3a560645618e3f1f7183913c19337b878053)
+Check out the pinned commits below and run `lake build` from each repo root to reproduce everything locally:
+
+- **Copeland–Erdős (`f6652f9`)**: [repository](https://github.com/Maokami/copeland-erdos-lean/tree/f6652f95faac01eee9f0693ecb0065cb1dd1a9a9) · [proof map](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/docs/proof-map.md) · [RealBridge](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/CopelandErdos/Normality/RealBridge.lean#L34-L66) · [axiom audit](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/CopelandErdosAudit.lean#L45-L69) (`lake env lean CopelandErdosAudit.lean`) · [full-size diagram](images/copeland-erdos-proof-map.en.webp)
+- **Smarandache–Wellin (`8d4c3a5`)**: [repository](https://github.com/Maokami/smarandache-wellin-lean/tree/8d4c3a560645618e3f1f7183913c19337b878053) · [conditional theorem (`Interval.lean`)](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/SmarandacheWellin/Interval.lean#L111-L123) · [WB3 refutation (`Avoid.lean`)](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/SmarandacheWellin/Avoid.lean#L392-L422) · [literature review](https://github.com/Maokami/smarandache-wellin-lean/blob/8d4c3a5/docs/literature/2026-11-05-shiu-bft-maynard.md) · [full-size diagram](images/sw-blueprint-dep-graph.en.webp)
 
 ## Careers at HyperAccel
 
-See the HyperAccel careers page for open roles. [HyperAccel careers](https://hyperaccel.career.greetinghr.com/en/guide)
+Interested in AI infrastructure, compilers, or formal verification? See open roles on the [HyperAccel careers page](https://hyperaccel.career.greetinghr.com/en/guide).
 
 [^models]: The design role specified the theorem contracts, and the implementation role turned those contracts into Lean code. The [operations record at the pinned commit](https://github.com/Maokami/copeland-erdos-lean/blob/f6652f9/docs/continuous-ai-adoption.md) documents the models and settings for each role.
 [^rh]: [Lean verification of the Riemann Hypothesis — Joint statement by the Lean FRO and the Mathlib Initiative](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) (2026-11-21).
