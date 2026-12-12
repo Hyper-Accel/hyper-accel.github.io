@@ -61,11 +61,11 @@ Treat everything after the colon as an **API contract**. The compiler checks tha
 
 Intuitively, the proof crosses three bridges: a variance-style estimate (fourth-moment bound) shows badly skewed digit blocks are rare; a classic prime-density bound (Chebyshev's lower bound) shrinks their share to zero; and a gap bound saying the next prime isn't too far away (Bertrand's postulate) lifts convergence from prime boundaries to arbitrary cuts $M$. Chebyshev and Bertrand were reused straight from Mathlib.
 
-A design agent mapped the 1946 paper into module contracts, and an implementation agent filled in Lean modules one at a time under **frozen type contracts** it couldn't quietly weaken.[^models] I owned the target and acceptance bar (build, axiom audit, paper-proof diff). The agent handled local counting modules smoothly; once I verified the prime-boundary-to-arbitrary-prefix lift against the paper, the terminal printed `Build completed successfully`—watching an 80-year-old theorem go green.
+A design agent mapped the 1946 paper into module contracts, and an implementation agent filled in Lean modules one at a time under **frozen type contracts** it couldn't quietly weaken.[^models] I owned the target and acceptance bar (build, axiom audit, paper-proof diff). The agent handled local counting modules smoothly; once I verified the prime-boundary-to-arbitrary-prefix lift against the paper, the terminal printed `Build completed successfully`.
 
 ### A round-trip serialization bug and a hole in the checker
 
-Right before that green build, two very programmer-shaped bugs showed up.
+Right before that green build, two familiar software bugs showed up.
 
 First was a **serialization round-trip bug**. We had proved normality for the prime digit stream, whereas `NormalInBase` asks about `Real.digits copelandErdos 10`. Mathlib gives `Real.ofDigits_digits` (`ofDigits (digits x b) = x`), not the reverse `Real.digits (Real.ofDigits d) b = d`—because even in $[0, 1)$, `0.24999… = 0.25000…` and the standard expansion forbids an infinite tail of 9s. Just like serialization, `decode(encode(x)) == x` doesn't guarantee `encode(decode(s)) == s`. Because zeros recur arbitrarily far out in any normal stream, proving `digits_copelandErdos` (`Real.digits copelandErdos 10 = Digits.primeDigits 10 (by decide)`) bridged the gap.
 
@@ -96,7 +96,7 @@ unless bad.isEmpty do
     {indentD (MessageData.joinSep bad.toList Format.line)}"
 ~~~
 
-Before trusting the auditor, I planted a fake `private` axiom (`auditCoverageProbe`) and a theorem using it. The first run passed! In Lean 4.35, a plain `import` hides private declarations. Switching the audit file to `import all` and adding a separate inventory check across all 23 library files finally made the probe fail with exit code 1, naming both declarations. Even a green check can have a hole in the checker itself. On the real build, all 23 library files and the root module came back clean with only the three standard axioms.
+Before trusting the auditor, I planted a fake `private` axiom (`auditCoverageProbe`) and a theorem using it. The first run passed. In Lean 4.35, a plain `import` hides private declarations. Switching the audit file to `import all` and adding a separate inventory check across all 23 library files finally made the probe fail with exit code 1, naming both declarations. Even a green check can have a hole in the checker itself. On the real build, all 23 library files and the root module came back clean with only the three standard axioms.
 
 That closed the real-number problem. Drop the decimal point and read the same primes as integers, though, and you step into open territory.
 
@@ -139,9 +139,9 @@ theorem avoid_finset_of_intervalOneRunsAll
     ∃ n : ℕ, N < n ∧ ∀ q ∈ S, ¬ q ∣ W n
 ~~~
 
-The catch: **a conditional theorem compiles cleanly even when its premise is flat-out false.** To handle 3-prime sets, I introduced `WindowBlocks3 q r s` (WB3): for consecutive primes like 7, 11, 13, form `B n = 711`, `B (n + 1) = 1113`, and `B3 n = 71113`, and assume arbitrarily large `n` exist where none of `q`, `r`, `s` divides those three blocks. `avoid_three_of_windowBlocks3` sailed through both build and axiom audit.
+The catch: **a conditional theorem compiles cleanly even when its premise is false.** To handle 3-prime sets, I introduced `WindowBlocks3 q r s` (WB3): for consecutive primes like 7, 11, 13, form `B n = 711`, `B (n + 1) = 1113`, and `B3 n = 71113`, and assume arbitrarily large `n` exist where none of `q`, `r`, `s` divides those three blocks. `avoid_three_of_windowBlocks3` passed both the build and the axiom audit.
 
-Then in the very same [PR #11](https://github.com/Maokami/smarandache-wellin-lean/pull/11), we proved WB3 fails whenever 3 is in `{q, r, s}`. Base-10 concatenation mod 3 is just digit addition, and primes $\ne 3$ leave remainder 1 or 2 mod 3: differing neighbors give a pair (`711`) divisible by 3, matching remainders give a triple divisible by 3. At $n = 0$, `23`, `35`, and `235` escape 3, but our Lean lemma forces a multiple of 3 for every $n \ge 3$—killing the "arbitrarily large $n$" clause. Compiling doesn't make your premise true, so we logged the refutation and dropped WB3:
+Then in the same [PR #11](https://github.com/Maokami/smarandache-wellin-lean/pull/11), we proved WB3 fails whenever 3 is in `{q, r, s}`. Base-10 concatenation mod 3 is just digit addition, and primes $\ne 3$ leave remainder 1 or 2 mod 3: differing neighbors give a pair (`711`) divisible by 3, matching remainders give a triple divisible by 3. At $n = 0$, `23`, `35`, and `235` escape 3, but our Lean lemma forces a multiple of 3 for every $n \ge 3$—killing the "arbitrarily large $n$" clause. Compiling doesn't make your premise true, so we logged the refutation and dropped WB3:
 
 ~~~lean
 theorem not_windowBlocks3_of_three {q r s : ℕ}
