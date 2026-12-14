@@ -44,11 +44,6 @@ HyperAccel exhibited at SC26 as part of the Korea Pavilion, at booth 1411 in McC
 
 ## The Show Floor
 
-{{< pair >}}
-![An SC26 show floor aisle lined with company booths and attendees passing by](images/sc26-hall-1.webp "The SC26 show floor")
-![Attendees gathered in a high-ceilinged McCormick Place exhibit hall](images/sc26-hall-2.webp "Booths showing servers and racks")
-{{< /pair >}}
-
 The exhibition was split into a main hall and a sub hall. Big tech companies such as NVIDIA, Intel, AMD, Google Cloud, and Microsoft set up large booths to show their latest hardware. Many went beyond a single chip or card and showed entire systems at the server and rack level. NVIDIA also announced at the show that it will ship rack-scale systems built on its Vera CPU for HPC in early 2027. It was a scene typical of an HPC event, where the focus is the system rather than the chip.
 
 The biggest change from SC24 two years ago was quantum computing. This year 59 exhibitors featured quantum technology, up from 7 at SC22. Quantum computing companies such as IQM brought life-size models, and the Dell booth showed a rack-mounted quantum computer running in the same rack as conventional servers. Quantum computers we had only heard about were right there on the show floor.
