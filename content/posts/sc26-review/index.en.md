@@ -50,7 +50,7 @@ The biggest change from SC24 two years ago was quantum computing. This year 59 e
 
 There were still plenty of cooling vendors. But the mood was different from SC24, where full liquid cooling took center stage. Liquid cooling now seemed less like a new technology and more like a given for large AI systems, and cooling no longer felt like the main act.
 
-That spot was taken by agentic AI. NVIDIA, too, put agents that tackle science and engineering problems at the center of its announcements. Talks, BoF (Birds of a Feather) sessions, and meetups across the event focused on how to run agent workloads efficiently. One BoF brought together university and public HPC centers to discuss how to operate inference services and agents. Much of that discussion centered on serving open models on existing GPUs and how to bill users for it, and the Swiss National Supercomputing Centre (CSCS) described how it is developing MCP (Model Context Protocol) interfaces for its supercomputers. Ways to handle agents were being actively discussed at every layer: infrastructure, hardware, and software.
+That spot was taken by agentic AI. NVIDIA put agents that tackle science and engineering problems at the center of its announcements. Talks, BoF (Birds of a Feather) sessions, and meetups across the event focused on how to run agent workloads efficiently. One BoF brought together university and public HPC centers to discuss how to operate inference services and agents. Much of that discussion centered on serving open models on existing GPUs and how to bill users for it, and the Swiss National Supercomputing Centre (CSCS) described how it is developing MCP (Model Context Protocol) interfaces for its supercomputers. Ways to handle agents were being actively discussed at every layer: infrastructure, hardware, and software.
 
 The attendees were just as varied. Students, infrastructure managers at universities and public institutions, data center and infrastructure providers from around the world, and engineers from semiconductor companies all came together to talk. We cover the questions they brought to the HyperAccel booth later in this post.
 
@@ -65,7 +65,7 @@ The attendees were just as varied. Students, infrastructure managers at universi
 
 On November 18, the second day of the exhibition, HyperAccel CFO Joonyeon Kim took the booth-talk stage at the Lablup (Backend.AI) booth (#4630) and spoke on "Redefining AI Infrastructure Through Token Efficiency." During the exhibition, Lablup hosted a series of roughly 15-minute talks from AI infrastructure companies and organizations at its booth, and HyperAccel was one of them.
 
-The message was the talk's subtitle: "More Tokens. Less Power. Lower Cost." As inference becomes the center of AI computing, power has become what holds data centers back, so the yardstick for infrastructure should be tokens per watt and per dollar. HyperAccel's LPU uses LPDDR5X instead of HBM (High Bandwidth Memory) to deliver large memory capacity and high inference efficiency within 250W, and in internal benchmarks it produced more than 3.5x higher token throughput per watt and per dollar on Qwen3-32B and Llama3-70B than a system built on NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.
+The message was the talk's subtitle: "More Tokens. Less Power. Lower Cost." As inference becomes the center of AI computing, power has become what holds data centers back, so the yardstick for infrastructure should be tokens per watt and per dollar. HyperAccel's LPU uses LPDDR5X instead of HBM (High Bandwidth Memory) to deliver large memory capacity and high inference efficiency within 250W. In internal benchmarks on Qwen3-32B and Llama3-70B, it delivered more than 3.5x higher token throughput per watt and per dollar than a system built on NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.
 
 BERTHA is a PCIe card that plugs into standard servers, and with an OpenAI-compatible API and vLLM, existing services can move over as they are. HyperAccel is also working with Lablup to run LPU and GPU workloads side by side on one platform in Backend.AI. The talk closed with a live inference demo from BERTHA servers running in Korea and a call for partners among server, cloud, and AI infrastructure companies.
 
@@ -85,7 +85,7 @@ The demo cycled through several models on BERTHA. With Qwen3-8B as the main mode
 ![A HyperAccel engineer showing the demo on a booth laptop while talking with a visitor](images/sc26-booth-demo.webp "Walking a visitor through the demo")
 {{< /pair >}}
 
-Many visitors came by the booth over the three days. They came from around 15 countries: the host country, the US, and neighboring Canada, as well as Korea, Japan, the UK, and South America. Their organizations varied just as widely, from public research institutes that run supercomputing infrastructure to AI cloud companies, telecom operators, university labs, server, cooling, and component vendors, edge AI companies, and tech media. Some visitors were seriously evaluating purchasing and deploying BERTHA, and we agreed to continue the conversation with several companies.
+Many visitors came by the booth over the three days. They came from around 15 countries, including the US as the host country and neighboring Canada, as well as Korea, Japan, the UK, and South America. Their organizations varied just as widely, from public research institutes that run supercomputing infrastructure to AI cloud companies, telecom operators, university labs, server, cooling, and component vendors, edge AI companies, and tech media. Some visitors were seriously evaluating purchasing and deploying BERTHA, and we agreed to continue the conversation with several companies.
 
 ## AI Chip Trends Seen Through Booth Questions
 
@@ -101,7 +101,7 @@ Talk about agent workloads followed the same line. As agents call tools and hand
 
 ### 2. Why People Look Beyond GPUs: Cost, Security, and On-Premises
 
-"Most people would just use the latest NVIDIA GPUs. Do you think you can compete in this market?" We heard this from many visitors. Interestingly, visitors often raised the topic themselves. They were looking for an option other than GPUs on their own.
+"Most people would just use the latest NVIDIA GPUs. Do you think you can compete in this market?" We heard this from many visitors. Interestingly, visitors often raised the topic themselves. They were already looking for alternatives to GPUs themselves.
 
 Their reasons varied. Universities and research institutes said GPUs are too expensive and draw too much power. Public and energy-sector institutions said security requires them to run LLMs in their own facilities (on-premises) rather than in an external cloud. A Korean public institution also told us it is considering running LLMs on-premises because it cannot send sensitive data outside.
 
@@ -129,7 +129,7 @@ As the last day of the exhibition approached, questions shifted from technology 
 
 The topic that came up most was memory. For a chip with large memory capacity, many visitors asked whether enough memory could be secured on time. One company even proposed a partnership, offering to handle memory sourcing for us. Production readiness came up too. Like a semiconductor distributor who said production would need to begin before we could work together, many treated production as a precondition for partnership. Some saw being a Korean company as an advantage, saying that having a semiconductor supply ecosystem, including memory and foundry, close at hand should help.
 
-In the end, visitors' interest did not stop at chip design; it extended to the entire semiconductor infrastructure that actually produces the chip. However good the architecture, if memory supply, production, or any part of the supply chain gets stuck, the chip never reaches the field. It brought home that semiconductors capable of handling the AI of the future can only come about when all of these processes work together on top of a good design.
+Looking back, visitors' interest did not stop at chip design; it extended to the entire semiconductor infrastructure that actually produces the chip. However good the architecture, if memory supply, production, or any part of the supply chain gets stuck, the chip never reaches the field. It brought home that semiconductors capable of handling the AI of the future can only come about when all of these processes work together on top of a good design.
 
 ## Introducing the LPU: HyperAccel's Answer to These Trends
 
@@ -159,7 +159,7 @@ BERTHA is a standard PCIe card, so it is not tied to any particular server vendo
 
 HyperAccel develops a full software stack, from the hardware up to the serving framework. We support vLLM and SGLang as serving frameworks and provide an OpenAI-compatible API, so applications can move to BERTHA without code changes.
 
-We can support a wide range of models built on the latest LLM architectures, and we aim for 0-day support, supporting new models on the day they are released. For organizations with their own models, there is Legato, HyperAccel's compiler stack. Legato is an eDSL (Embedded Domain-Specific Language) for the LPU that connects all the way up to vLLM, so users can run their own models on BERTHA themselves. We plan to release Legato as open source. The [Legato introduction post](/posts/what-is-legato/) covers it in detail.
+We can support a wide range of models built on the latest LLM architectures, and we aim for 0-day support, meaning new models are supported on the day they are released. For organizations with their own models, there is Legato, HyperAccel's compiler stack. Legato is an eDSL (Embedded Domain-Specific Language) for the LPU that connects all the way up to vLLM, so users can run their own models on BERTHA themselves. We plan to release Legato as open source. The [Legato introduction post](/posts/what-is-legato/) covers it in detail.
 
 ## Closing Thoughts
 
