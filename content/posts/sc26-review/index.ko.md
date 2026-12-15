@@ -135,7 +135,7 @@ HPC 행사인데도 하드웨어 스펙만큼 소프트웨어를 묻는 질문�
 
 ![HyperAccel의 LPU 칩 Bertha. 패키지 가운데에 HYPER ACCEL과 Bertha가 새겨진 다이가 자리하고, 주변으로 배선과 패드가 뻗어 있다](images/sc26-bertha-chip.webp "HyperAccel의 LPU 칩 BERTHA")
 
-앞에서 살펴본 고민들에 HyperAccel은 LPU BERTHA로 답합니다. LPU가 지향하는 토큰 효율 중심의 설계는 [AI Infra Summit 2026 참관기](/posts/ai-infra-summit-review/)에서도 소개했습니다.
+앞에서 살펴본 고민들에 HyperAccel은 LPU BERTHA로 답합니다. LPU에 대한 자세한 소개는 [HyperAccel LPU 기술 소개 페이지](https://hyperaccel.ai/technology/)에서 볼 수 있습니다.
 
 ### 1. 메모리 용량: 카드 한 장에 192GB
 

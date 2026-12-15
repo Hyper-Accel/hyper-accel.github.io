@@ -135,7 +135,7 @@ In the end, visitors' interest did not stop at chip design; it extended to the e
 
 ![Bertha, HyperAccel's LPU chip. A die engraved with HYPER ACCEL and Bertha sits at the center of the package, with wiring and pads fanning out around it](images/sc26-bertha-chip.webp "BERTHA, HyperAccel's LPU chip")
 
-HyperAccel answers these concerns with the LPU BERTHA. We also introduced the LPU's token-efficiency-first design in our [AI Infra Summit 2026 report](/posts/ai-infra-summit-review/).
+HyperAccel answers these concerns with the LPU BERTHA. For more on the LPU, see [HyperAccel's LPU technology page](https://hyperaccel.ai/technology/).
 
 ### 1. Memory Capacity: 192GB per Card
 
