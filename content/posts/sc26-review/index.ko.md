@@ -36,7 +36,7 @@ HyperAccel도 이번 행사에 참가했습니다. 3일 동안 부스에서 방�
 !['AI Semiconductor Korea' 배너 아래 한국 공동관 기업 부스들 사이에 자리한 HyperAccel 부스](images/sc26-korea-pavilion.webp "한국 공동관과 HyperAccel 부스")
 {{< /pair >}}
 
-SC(International Conference for High Performance Computing, Networking, Storage, and Analysis)는 매년 11월 미국에서 열리는 HPC 분야의 대표 학회이자 전시회로, 슈퍼컴퓨터 성능 순위인 TOP500도 이 행사에 맞춰 발표됩니다. 올해 SC26은 11월 15일부터 20일까지 시카고 McCormick Place에서 열렸고, 역대 최다인 23,777명이 등록하고 28개국 542개 기업·기관이 전시에 참여한 대규모 행사였습니다. 워크숍과 튜토리얼은 15~16일과 20일에, 전시는 17일부터 19일까지 3일간 진행됐습니다.
+SC(International Conference for High Performance Computing, Networking, Storage, and Analysis)는 매년 11월 미국에서 열리는 HPC 분야의 대표 학회이자 전시회로, 슈퍼컴퓨터 성능 순위인 TOP500도 이 행사에 맞춰 발표됩니다. 올해 SC26은 11월 15일부터 20일까지 시카고 McCormick Place에서 열렸고, 역대 최다인 23,777명이 등록하고 28개국 542개 기업·기관이 전시에 참여한 대규모 행사였습니다. 전시는 17일부터 19일까지 3일간 진행됐습니다.
 
 ### HyperAccel의 참가: 한국 공동관(Korea Pavilion)
 
@@ -50,7 +50,7 @@ HyperAccel은 이번 SC26에 한국 공동관(Korea Pavilion)의 일원으로 �
 
 냉각 업체도 여전히 많았습니다. 다만 완전 액체 냉각을 전면에 내세우던 SC24와는 분위기가 달랐습니다. 액체 냉각은 이제 새로운 기술이라기보다 대규모 AI 시스템의 기본 전제가 된 듯했고, 냉각 자체가 주인공이라는 느낌은 줄었습니다.
 
-그 자리를 채운 화두는 에이전트 AI였습니다. NVIDIA는 이번 행사에서 에이전트를 과학 연구를 수행하는 새로운 주체로 내세웠습니다. 에이전트 워크로드를 어떻게 효율적으로 돌릴지를 두고 발표와 BoF(Birds of a Feather) 세션, 밋업이 곳곳에서 열렸습니다. 대학과 공공 HPC 센터가 추론 서비스와 에이전트를 어떻게 운영할지 함께 고민하는 BoF도 있었습니다. 이 자리에서는 기존 GPU로 오픈 모델을 서비스하는 사례와 그 비용을 사용자에게 어떻게 청구할지가 주로 논의됐고, 스위스 국립슈퍼컴퓨팅센터(CSCS)는 에이전트가 MCP(Model Context Protocol)로 슈퍼컴퓨터를 다룰 수 있게 만든 작업을 소개했습니다. 인프라, 하드웨어, 소프트웨어 각 층위에서 에이전트를 다루는 방법이 활발히 논의되고 있었습니다.
+그 자리를 채운 화두는 에이전트 AI였습니다. NVIDIA도 이번 행사의 발표에서 과학·공학 문제를 푸는 에이전트를 전면에 내세웠습니다. 에이전트 워크로드를 어떻게 효율적으로 돌릴지를 두고 발표와 BoF(Birds of a Feather) 세션, 밋업이 곳곳에서 열렸습니다. 대학과 공공 HPC 센터가 추론 서비스와 에이전트를 어떻게 운영할지 함께 고민하는 BoF도 있었습니다. 이 자리에서는 기존 GPU로 오픈 모델을 서비스하는 사례와 그 비용을 사용자에게 어떻게 청구할지가 주로 논의됐고, 스위스 국립슈퍼컴퓨팅센터(CSCS)는 자사 슈퍼컴퓨터용 MCP(Model Context Protocol) 인터페이스를 개발하고 있다고 소개했습니다. 인프라, 하드웨어, 소프트웨어 각 층위에서 에이전트를 다루는 방법이 활발히 논의되고 있었습니다.
 
 참가자 구성도 다양했습니다. 학생부터 대학·공공기관의 인프라 관리자, 전 세계 데이터센터와 인프라 공급 업체, 반도체 회사 엔지니어까지 여러 분야의 사람들이 한자리에 모여 이야기를 나눴습니다. 이들이 HyperAccel 부스에서 던진 질문은 뒤에서 따로 정리합니다.
 
@@ -63,7 +63,7 @@ HyperAccel은 이번 SC26에 한국 공동관(Korea Pavilion)의 일원으로 �
 ![한국 서버에서 돌아가는 LLM 추론 원격 데모를 소개하는 발표 슬라이드](images/sc26-cfo-talk-demo.webp "발표 중 소개한 원격 라이브 데모")
 {{< /pair >}}
 
-전시 둘째 날인 11월 18일, HyperAccel 김준연 CFO는 Lablup(Backend.AI) 부스(#4630)의 부스 토크 무대에 올라 "Redefining AI Infrastructure Through Token Efficiency"를 주제로 발표했습니다. Lablup은 사흘 동안 부스에서 15분 길이의 토크를 이어 가며 AI 인프라 관련 기업과 기관의 발표를 소개했고, HyperAccel도 그중 하나로 참여했습니다.
+전시 둘째 날인 11월 18일, HyperAccel 김준연 CFO는 Lablup(Backend.AI) 부스(#4630)의 부스 토크 무대에 올라 "Redefining AI Infrastructure Through Token Efficiency"를 주제로 발표했습니다. Lablup은 전시 기간 동안 부스에서 15분 안팎의 토크를 이어 가며 AI 인프라 관련 기업과 기관의 발표를 소개했고, HyperAccel도 그중 하나로 참여했습니다.
 
 발표의 메시지는 부제 그대로 "More Tokens. Less Power. Lower Cost."였습니다. 추론이 AI 컴퓨팅의 중심이 되면서 데이터센터를 가로막는 것은 전력이 되었고, 인프라를 평가하는 기준도 와트당·달러당 토큰이 되어야 한다는 것입니다. HyperAccel의 LPU는 HBM(High Bandwidth Memory) 대신 LPDDR5X를 택해 250W 안에서 큰 메모리와 높은 추론 효율을 함께 확보했고, 내부 벤치마크에서 Qwen3-32B와 Llama3-70B를 돌렸을 때, NVIDIA RTX PRO 6000 Blackwell Server Edition 기반 시스템보다 와트당·달러당 토큰 처리량이 3.5배 이상 높았습니다.
 

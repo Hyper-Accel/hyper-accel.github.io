@@ -36,7 +36,7 @@ HyperAccel took part in the event as well. Over three days of conversations with
 ![The HyperAccel booth among the Korea Pavilion booths under the 'AI Semiconductor Korea' banner](images/sc26-korea-pavilion.webp "The Korea Pavilion and the HyperAccel booth")
 {{< /pair >}}
 
-SC (the International Conference for High Performance Computing, Networking, Storage, and Analysis) is the leading HPC conference and exhibition, held in the US every November; the TOP500 list of supercomputers is announced alongside it. This year's SC26 took place at McCormick Place in Chicago from November 15 to 20, a large event that drew a record 23,777 registrations and 542 exhibitors from 28 countries. Workshops and tutorials ran on the 15th, 16th, and 20th, and the exhibition ran for three days, from the 17th to the 19th.
+SC (the International Conference for High Performance Computing, Networking, Storage, and Analysis) is the leading HPC conference and exhibition, held in the US every November; the TOP500 list of supercomputers is announced alongside it. This year's SC26 took place at McCormick Place in Chicago from November 15 to 20, a large event that drew a record 23,777 registrations and 542 exhibitors from 28 countries. The exhibition ran for three days, from the 17th to the 19th.
 
 ### HyperAccel at SC26: The Korea Pavilion
 
@@ -50,7 +50,7 @@ The biggest change from SC24 two years ago was quantum computing. This year 59 e
 
 There were still plenty of cooling vendors. But the mood was different from SC24, where full liquid cooling took center stage. Liquid cooling now seemed less like a new technology and more like a given for large AI systems, and cooling no longer felt like the main act.
 
-That spot was taken by agentic AI. NVIDIA presented agents as a new kind of actor that carries out scientific research. Talks, BoF (Birds of a Feather) sessions, and meetups across the event focused on how to run agent workloads efficiently. One BoF brought together university and public HPC centers to discuss how to operate inference services and agents. Much of that discussion centered on serving open models on existing GPUs and how to bill users for it, and the Swiss National Supercomputing Centre (CSCS) presented its work letting agents operate supercomputers through MCP (Model Context Protocol). Ways to handle agents were being actively discussed at every layer: infrastructure, hardware, and software.
+That spot was taken by agentic AI. NVIDIA, too, put agents that tackle science and engineering problems at the center of its announcements. Talks, BoF (Birds of a Feather) sessions, and meetups across the event focused on how to run agent workloads efficiently. One BoF brought together university and public HPC centers to discuss how to operate inference services and agents. Much of that discussion centered on serving open models on existing GPUs and how to bill users for it, and the Swiss National Supercomputing Centre (CSCS) described how it is developing MCP (Model Context Protocol) interfaces for its supercomputers. Ways to handle agents were being actively discussed at every layer: infrastructure, hardware, and software.
 
 The attendees were just as varied. Students, infrastructure managers at universities and public institutions, data center and infrastructure providers from around the world, and engineers from semiconductor companies all came together to talk. We cover the questions they brought to the HyperAccel booth later in this post.
 
@@ -63,7 +63,7 @@ The attendees were just as varied. Students, infrastructure managers at universi
 ![A talk slide introducing the remote live demo of LLM inference running on servers in Korea](images/sc26-cfo-talk-demo.webp "The remote live demo shown during the talk")
 {{< /pair >}}
 
-On November 18, the second day of the exhibition, HyperAccel CFO Joonyeon Kim took the booth-talk stage at the Lablup (Backend.AI) booth (#4630) and spoke on "Redefining AI Infrastructure Through Token Efficiency." Over three days, Lablup hosted a series of 15-minute talks from AI infrastructure companies and organizations at its booth, and HyperAccel was one of them.
+On November 18, the second day of the exhibition, HyperAccel CFO Joonyeon Kim took the booth-talk stage at the Lablup (Backend.AI) booth (#4630) and spoke on "Redefining AI Infrastructure Through Token Efficiency." During the exhibition, Lablup hosted a series of roughly 15-minute talks from AI infrastructure companies and organizations at its booth, and HyperAccel was one of them.
 
 The message was the talk's subtitle: "More Tokens. Less Power. Lower Cost." As inference becomes the center of AI computing, power has become what holds data centers back, so the yardstick for infrastructure should be tokens per watt and per dollar. HyperAccel's LPU uses LPDDR5X instead of HBM (High Bandwidth Memory) to deliver large memory capacity and high inference efficiency within 250W, and in internal benchmarks it produced more than 3.5x higher token throughput per watt and per dollar on Qwen3-32B and Llama3-70B than a system built on NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.
 
