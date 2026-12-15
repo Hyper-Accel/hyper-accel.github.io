@@ -27,7 +27,7 @@ HyperAccel took part in the event as well. Over three days of conversations with
 
 - Want to know the trends at HPC events like SC
 - Want to know what people evaluating AI inference infrastructure actually ask
-- Are curious about the memory, performance, and software support of the LPU BERTHA
+- Are curious about the memory, performance, and software support of the LPU (LLM Processing Unit) BERTHA
 
 ## About SC26
 
@@ -36,7 +36,7 @@ HyperAccel took part in the event as well. Over three days of conversations with
 ![The HyperAccel booth among the Korea Pavilion booths under the 'AI Semiconductor Korea' banner](images/sc26-korea-pavilion.webp "The Korea Pavilion and the HyperAccel booth")
 {{< /pair >}}
 
-SC (the International Conference for High Performance Computing, Networking, Storage, and Analysis) is the leading HPC conference and exhibition, held in the US every November; the TOP500 list of supercomputers is announced alongside it. This year's SC26 took place at McCormick Place in Chicago from November 15 to 20, a large event that drew close to 24,000 attendees and 595 companies and organizations from 28 countries. Workshops and tutorials ran on the 15th, 16th, and 20th, and the exhibition ran for three days, from the 17th to the 19th.
+SC (the International Conference for High Performance Computing, Networking, Storage, and Analysis) is the leading HPC conference and exhibition, held in the US every November; the TOP500 list of supercomputers is announced alongside it. This year's SC26 took place at McCormick Place in Chicago from November 15 to 20, a large event that drew a record 23,777 registrations and 542 exhibitors from 28 countries. Workshops and tutorials ran on the 15th, 16th, and 20th, and the exhibition ran for three days, from the 17th to the 19th.
 
 ### HyperAccel at SC26: The Korea Pavilion
 
@@ -46,7 +46,7 @@ HyperAccel exhibited at SC26 as part of the Korea Pavilion, at booth 1411 in McC
 
 The exhibition was split into a main hall and a sub hall. Big tech companies such as NVIDIA, Intel, AMD, Google Cloud, and Microsoft set up large booths to show their latest hardware. Many went beyond a single chip or card and showed entire systems at the server and rack level. NVIDIA also announced at the show that it will ship rack-scale systems built on its Vera CPU for HPC in early 2027. It was a scene typical of an HPC event, where the focus is the system rather than the chip.
 
-The biggest change from SC24 two years ago was quantum computing. This year 59 exhibitors featured quantum technology, up from 7 at SC22. Quantum computing companies such as IQM brought life-size models, and the Dell booth showed a rack-mounted quantum computer running in the same rack as conventional servers. Quantum computers we had only heard about were right there on the show floor.
+The biggest change from SC24 two years ago was quantum computing. This year 59 exhibitors featured quantum technology, up from 7 at SC22 four years earlier. Quantum computing companies such as IQM brought life-size models, and the Dell booth showed a rack-mounted quantum computer running in the same rack as conventional servers. Quantum computers we had only heard about were right there on the show floor.
 
 There were still plenty of cooling vendors. But the mood was different from SC24, where full liquid cooling took center stage. Liquid cooling now seemed less like a new technology and more like a given for large AI systems, and cooling no longer felt like the main act.
 
@@ -65,7 +65,7 @@ The attendees were just as varied. Students, infrastructure managers at universi
 
 On November 18, the second day of the exhibition, HyperAccel CFO Joonyeon Kim took the booth-talk stage at the Lablup (Backend.AI) booth (#4630) and spoke on "Redefining AI Infrastructure Through Token Efficiency." Over three days, Lablup hosted a series of 15-minute talks from AI infrastructure companies and organizations at its booth, and HyperAccel was one of them.
 
-The message was the talk's subtitle: "More Tokens. Less Power. Lower Cost." As inference becomes the center of AI computing, power has become what holds data centers back, so the yardstick for infrastructure should be tokens per watt and per dollar. HyperAccel's LPU uses LPDDR5X instead of HBM to deliver large memory capacity and high inference efficiency within 250W, and in internal benchmarks it produced up to 3.7x more tokens per watt and per dollar than a current GPU server.
+The message was the talk's subtitle: "More Tokens. Less Power. Lower Cost." As inference becomes the center of AI computing, power has become what holds data centers back, so the yardstick for infrastructure should be tokens per watt and per dollar. HyperAccel's LPU uses LPDDR5X instead of HBM (High Bandwidth Memory) to deliver large memory capacity and high inference efficiency within 250W, and in internal benchmarks it produced more than 3.5x higher token throughput per watt and per dollar on Qwen3-32B and Llama3-70B than a system built on NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.
 
 BERTHA is a PCIe card that plugs into standard servers, and with an OpenAI-compatible API and vLLM, existing services can move over as they are. HyperAccel is also working with Lablup to run LPU and GPU workloads side by side on one platform in Backend.AI. The talk closed with a live inference demo from BERTHA servers running in Korea and a call for partners among server, cloud, and AI infrastructure companies.
 
@@ -127,7 +127,7 @@ In the end, what mattered most to people who buy and use chips was how easily th
 
 As the last day of the exhibition approached, questions shifted from technology to supply. They were questions about what needs to be in place to actually bring chips in.
 
-The topic that came up most was memory. For a chip with large memory capacity, many visitors asked whether enough memory could be secured on time. One company even proposed a partnership, offering to handle memory sourcing for us. Production readiness came up too. As a semiconductor distributor put it, "We would need production to be underway before we can work together. Have the production issues been resolved?" Many treated production as a precondition for working together. Some saw being a Korean company as an advantage, saying that having a semiconductor supply ecosystem, including memory and foundry, close at hand should help.
+The topic that came up most was memory. For a chip with large memory capacity, many visitors asked whether enough memory could be secured on time. One company even proposed a partnership, offering to handle memory sourcing for us. Production readiness came up too. Like a semiconductor distributor who said production would need to begin before we could work together, many treated production as a precondition for partnership. Some saw being a Korean company as an advantage, saying that having a semiconductor supply ecosystem, including memory and foundry, close at hand should help.
 
 In the end, visitors' interest did not stop at chip design; it extended to the entire semiconductor infrastructure that actually produces the chip. However good the architecture, if memory supply, production, or any part of the supply chain gets stuck, the chip never reaches the field. It brought home that semiconductors capable of handling the AI of the future can only come about when all of these processes work together on top of a good design.
 
@@ -135,7 +135,7 @@ In the end, visitors' interest did not stop at chip design; it extended to the e
 
 ![Bertha, HyperAccel's LPU chip. A die engraved with HYPER ACCEL and Bertha sits at the center of the package, with wiring and pads fanning out around it](images/sc26-bertha-chip.webp "BERTHA, HyperAccel's LPU chip")
 
-HyperAccel answers these concerns with the LPU BERTHA. The [LPU Deep Dive](/posts/lpu-deep-dive/) post covers the LPU architecture in more detail.
+HyperAccel answers these concerns with the LPU BERTHA. We also introduced the LPU's token-efficiency-first design in our [AI Infra Summit 2026 report](/posts/ai-infra-summit-review/).
 
 ### 1. Memory Capacity: 192GB per Card
 
@@ -179,6 +179,6 @@ For questions about BERTHA's technical specifications or adopting LPU-based infe
 
 ### Join HyperAccel
 
-HyperAccel develops the LPU, an AI chip for LLM inference, and BERTHA, a server built on it. We are looking for teammates to build everything from hardware to compilers and serving frameworks with us.
+HyperAccel develops BERTHA, an LPU chip for LLM inference, along with the PCIe cards and servers built on it. We are looking for teammates to build everything from hardware to compilers and serving frameworks with us.
 
 **Career Site**: [https://hyperaccel.career.greetinghr.com/en/guide](https://hyperaccel.career.greetinghr.com/en/guide)
