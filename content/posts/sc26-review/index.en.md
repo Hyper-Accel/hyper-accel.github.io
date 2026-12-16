@@ -13,11 +13,11 @@ cover:
 comments: true
 ---
 
-Hello, I'm Ryeowook Ko, a compiler engineer at HyperAccel.
+Hello, I'm Ryeowook Ko. I build compilers for the LLM Processing Unit (LPU) at HyperAccel.
 
 LLM inference is no longer a new topic. In 2026 the question is not "Can we run it?" but "How much can we run, how cheaply, and for how long?" As agents call tools and move through long contexts, the number of tokens a single task consumes has grown sharply. The center of gravity in AI infrastructure is shifting from training to inference, and data centers that try to grow now hit the limits of power and cooling before they run short of chips.
 
-High-performance computing (HPC) is no different. Research institutes and universities that have long run scientific simulations on supercomputers now need to run LLM inference as an always-on service right next to them. Public institutions that cannot send data outside want to run models inside their own facilities. How many tokens you can get out of a fixed budget of power, cooling, and money, in other words tokens per watt and per dollar, has become the yardstick for choosing infrastructure.
+High Performance Computing (HPC) is no different. Research institutes and universities that have long run scientific simulations on supercomputers now need to run LLM inference as an always-on service right next to them. Public institutions that cannot send data outside want to run models inside their own facilities. How many tokens you can get out of a fixed budget of power, cooling, and money, in other words tokens per watt and per dollar, has become the yardstick for choosing infrastructure.
 
 **SC26 (Supercomputing 2026)**, held in Chicago last November, was a chance to see this shift up close. The slogan of this flagship HPC event was "HPC Unites," and across the show floor we could see HPC and AI infrastructure coming together.
 
@@ -27,7 +27,7 @@ HyperAccel took part in the event as well. Over three days of conversations with
 
 - Want to know the trends at HPC events like SC
 - Want to know what people evaluating AI inference infrastructure actually ask
-- Are curious about the memory, performance, and software support of the LPU (LLM Processing Unit) BERTHA
+- Are curious about the memory, performance, and software support of the LPU BERTHA
 
 ## About SC26
 
@@ -36,7 +36,7 @@ HyperAccel took part in the event as well. Over three days of conversations with
 ![The HyperAccel booth among the Korea Pavilion booths under the 'AI Semiconductor Korea' banner](images/sc26-korea-pavilion.webp "The Korea Pavilion and the HyperAccel booth")
 {{< /pair >}}
 
-SC (the International Conference for High Performance Computing, Networking, Storage, and Analysis) is the leading HPC conference and exhibition, held in the US every November; the TOP500 list of supercomputers is announced alongside it. This year's SC26 took place at McCormick Place in Chicago from November 15 to 20, a large event that drew a record 23,777 registrations and 542 exhibitors from 28 countries. The exhibition ran for three days, from the 17th to the 19th.
+The International Conference for High Performance Computing, Networking, Storage, and Analysis (SC) is the leading HPC conference and exhibition, held in the US every November; the TOP500 list of supercomputers is announced alongside it. This year's SC26 took place at McCormick Place in Chicago from November 15 to 20, a large event that drew a record 23,777 registrations and 542 exhibitors from 28 countries. The exhibition ran for three days, from the 17th to the 19th.
 
 ### HyperAccel at SC26: The Korea Pavilion
 
@@ -50,7 +50,7 @@ The biggest change from SC24 two years ago was quantum computing. This year 59 e
 
 There were still plenty of cooling vendors. But the mood was different from SC24, where full liquid cooling took center stage. Liquid cooling now seemed less like a new technology and more like a given for large AI systems, and cooling no longer felt like the main act.
 
-That spot was taken by agentic AI. NVIDIA put agents that tackle science and engineering problems at the center of its announcements. Talks, BoF (Birds of a Feather) sessions, and meetups across the event focused on how to run agent workloads efficiently. One BoF brought together university and public HPC centers to discuss how to operate inference services and agents. Much of that discussion centered on serving open models on existing GPUs and how to bill users for it, and the Swiss National Supercomputing Centre (CSCS) described how it is developing MCP (Model Context Protocol) interfaces for its supercomputers. Ways to handle agents were being actively discussed at every layer: infrastructure, hardware, and software.
+That spot was taken by agentic AI. NVIDIA put agents that tackle science and engineering problems at the center of its announcements. Talks, Birds of a Feather (BoF) sessions, and meetups across the event focused on how to run agent workloads efficiently. One BoF brought together university and public HPC centers to discuss how to operate inference services and agents. Much of that discussion centered on serving open models on existing GPUs and how to bill users for it, and the Swiss National Supercomputing Centre (CSCS) described how it is developing Model Context Protocol (MCP) interfaces for its supercomputers. Ways to handle agents were being actively discussed at every layer: infrastructure, hardware, and software.
 
 The attendees were just as varied. Students, infrastructure managers at universities and public institutions, data center and infrastructure providers from around the world, and engineers from semiconductor companies all came together to talk. We cover the questions they brought to the HyperAccel booth later in this post.
 
@@ -65,7 +65,7 @@ The attendees were just as varied. Students, infrastructure managers at universi
 
 On November 18, the second day of the exhibition, HyperAccel CFO Joonyeon Kim took the booth-talk stage at the Lablup (Backend.AI) booth (#4630) and spoke on "Redefining AI Infrastructure Through Token Efficiency." During the exhibition, Lablup hosted a series of roughly 15-minute talks from AI infrastructure companies and organizations at its booth, and HyperAccel was one of them.
 
-The message was the talk's subtitle: "More Tokens. Less Power. Lower Cost." As inference becomes the center of AI computing, power has become what holds data centers back, so the yardstick for infrastructure should be tokens per watt and per dollar. HyperAccel's LPU uses LPDDR5X instead of HBM (High Bandwidth Memory) to deliver large memory capacity and high inference efficiency within 250W. In internal benchmarks on Qwen3-32B and Llama3-70B, it delivered more than 3.5x higher token throughput per watt and per dollar than a system built on NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.
+The message was the talk's subtitle: "More Tokens. Less Power. Lower Cost." As inference becomes the center of AI computing, power has become what holds data centers back, so the yardstick for infrastructure should be tokens per watt and per dollar. HyperAccel's LPU uses LPDDR5X instead of High Bandwidth Memory (HBM) to deliver large memory capacity and high inference efficiency within 250W. In internal benchmarks on Qwen3-32B and Llama3-70B, it delivered more than 3.5x higher token throughput per watt and per dollar than a system built on NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.
 
 BERTHA is a PCIe card that plugs into standard servers, and with an OpenAI-compatible API and vLLM, existing services can move over as they are. HyperAccel is also working with Lablup to run LPU and GPU workloads side by side on one platform in Backend.AI. The talk closed with a live inference demo from BERTHA servers running in Korea and a call for partners among server, cloud, and AI infrastructure companies.
 
@@ -119,7 +119,7 @@ In short, as models grow and the number of concurrent requests rises, less and l
 
 Even at an HPC event, visitors asked about software as much as hardware specs. As a compiler engineer, these were the questions I was happiest to hear.
 
-The most common questions were which serving frameworks we support and how quickly we support the latest models. Companies with their own models, such as healthcare companies, most wanted to know whether they could run those models themselves. Many also asked to try it themselves. Several visitors wanted to run their own model through a remote PoC (Proof of Concept) before buying chips, and some wanted to build a workstation for personal use.
+The most common questions were which serving frameworks we support and how quickly we support the latest models. Companies with their own models, such as healthcare companies, most wanted to know whether they could run those models themselves. Many also asked to try it themselves. Several visitors wanted to run their own model through a remote Proof of Concept (PoC) before buying chips, and some wanted to build a workstation for personal use.
 
 In the end, what mattered most to people who buy and use chips was how easily they could adopt a new chip while keeping their current services running. The starting point is not the chip but the serving framework they already use. It reminded me once again that a chip company cannot stop at hardware; it has to think all the way up to the top serving layer, such as vLLM and SGLang.
 
@@ -145,7 +145,7 @@ Ample memory does more than hold the model. With room left after loading the mod
 
 ### 2. On-Premises: 250W That Fits Existing Facilities
 
-BERTHA has a TDP of 250W per card. It runs comfortably on air cooling, so it can go straight into the data centers and research facilities you already operate, without adding equipment such as liquid cooling.
+BERTHA has a Thermal Design Power (TDP) of 250W per card. It runs comfortably on air cooling, so it can go straight into the data centers and research facilities you already operate, without adding equipment such as liquid cooling.
 
 This matters for organizations that must run LLMs in their own facilities for security reasons. They can run inference services within the power and cooling they already have, without sending data outside. This is also the market HyperAccel is focused on: the many organizations that do not or cannot use the latest GPUs because of cost, power, or security.
 
@@ -157,9 +157,9 @@ BERTHA is a standard PCIe card, so it is not tied to any particular server vendo
 
 ### 4. Software: Keep Your Services, Change Only the Chip
 
-HyperAccel develops a full software stack, from the hardware up to the serving framework. We support vLLM and SGLang as serving frameworks and provide an OpenAI-compatible API, so applications can move to BERTHA without code changes.
+HyperAccel develops a full software stack, from the hardware up to the serving framework. We support vLLM as a serving framework, with SGLang support planned, and provide an OpenAI-compatible API, so applications can move to BERTHA without code changes.
 
-We can support a wide range of models built on the latest LLM architectures, and we aim for 0-day support, meaning new models are supported on the day they are released. For organizations with their own models, there is Legato, HyperAccel's compiler stack. Legato is an eDSL (Embedded Domain-Specific Language) for the LPU that connects all the way up to vLLM, so users can run their own models on BERTHA themselves. We plan to release Legato as open source. The [Legato introduction post](/posts/what-is-legato/) covers it in detail.
+We can support a wide range of models built on the latest LLM architectures, and we aim for 0-day support, meaning new models are supported on the day they are released. For organizations with their own models, there is Legato, HyperAccel's compiler stack. Legato is an Embedded Domain-Specific Language (eDSL) for the LPU that connects all the way up to vLLM, so users can run their own models on BERTHA themselves. We plan to release Legato as open source. The [Legato introduction post](/posts/what-is-legato/) covers it in detail.
 
 ## Closing Thoughts
 
