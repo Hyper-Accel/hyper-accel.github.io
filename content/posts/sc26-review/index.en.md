@@ -15,11 +15,11 @@ comments: true
 
 Hello, I'm Ryeowook Ko. I build compilers for the LLM Processing Unit (LPU) at HyperAccel.
 
-LLM inference is no longer a new topic. People who run AI infrastructure no longer ask "Can we run it?" but "How much can we run, how cheaply, and for how long?" As agents call tools and move through long contexts, the number of tokens a single task consumes has grown sharply. The center of gravity in AI infrastructure is shifting from training to inference, and data centers that try to grow now hit the limits of power and cooling before they run short of chips.
+For people who run AI infrastructure, the question around LLMs has moved from "Can we run it?" to "How much can we run, how cheaply, and for how long?" As agents call tools and move through long contexts, the number of tokens a single task consumes has grown sharply. The focus of AI infrastructure has also moved from training to inference, and data centers trying to scale now hit power and cooling limits first.
 
-High Performance Computing (HPC) is no different. Research institutes and universities that have long run scientific simulations on supercomputers now need to run LLM inference as an always-on service right next to them. Public institutions that cannot send data outside want to run models inside their own facilities. How many tokens you can get out of a fixed budget of power, cooling, and money, in other words tokens per watt and per dollar, has become the yardstick for choosing infrastructure.
+The same holds true in High Performance Computing (HPC). Research institutes and universities that have long run scientific simulations on supercomputers now need to run LLM inference as an always-on service right next to them. Public institutions that cannot send data outside want to run models inside their own facilities. How many tokens you can get out of a fixed budget of power, cooling, and money, in other words tokens per watt and per dollar, has become the yardstick for choosing infrastructure.
 
-**SC26 (Supercomputing 2026)**, held in Chicago last November, was a chance to see this shift up close. The slogan of this flagship HPC event was "HPC Unites," and across the show floor we could see HPC and AI infrastructure coming together.
+At **SC26 (Supercomputing 2026)** in Chicago last November, we saw this shift up close. The slogan of this flagship HPC event was "HPC Unites," and the overlap between HPC and AI infrastructure stood out across the show floor.
 
 HyperAccel took part in the event as well. Over three days of conversations with visitors, we heard firsthand what people in HPC expect from an AI inference chip. This post shares what we saw and learned while running the booth.
 
@@ -44,13 +44,13 @@ HyperAccel exhibited at SC26 as part of the Korea Pavilion, at booth 1411 in McC
 
 ## The Show Floor
 
-The exhibition was split into a main hall and a sub hall. Big tech companies such as NVIDIA, Intel, AMD, Google Cloud, and Microsoft set up large booths to show their latest hardware. Many went beyond a single chip or card and showed entire systems at the server and rack level. NVIDIA also announced at the show that it will ship rack-scale systems built on its Vera CPU for HPC in early 2027. It was a scene typical of an HPC event, where the focus is the system rather than the chip.
+The exhibition was split into a main hall and a sub hall. Big tech companies such as NVIDIA, Intel, AMD, Google Cloud, and Microsoft set up large booths to show their latest hardware. What stood out was how many booths displayed full server- and rack-level systems instead of individual chips or cards. NVIDIA also announced at the show that it will ship rack-scale systems built on its Vera CPU for HPC in early 2027. It clearly reflected the nature of an HPC event, where people evaluate scale at the system level.
 
 The biggest change from SC24 two years ago was quantum computing. This year 59 exhibitors featured quantum technology, up from 7 at SC22 four years earlier. Quantum computing companies such as IQM brought life-size models, and the Dell booth showed a rack-mounted quantum computer running in the same rack as conventional servers. Quantum computers we had only heard about were right there on the show floor.
 
-There were still plenty of cooling vendors. But the mood was different from SC24, where full liquid cooling took center stage. Liquid cooling now seemed less like a new technology and more like a given for large AI systems, and cooling no longer felt like the main act.
+There were still plenty of cooling vendors. But the mood was different from SC24, where full liquid cooling took center stage. Liquid cooling now seemed like an established baseline for large AI systems, and cooling no longer felt like the main act.
 
-That spot was taken by agentic AI. NVIDIA put agents that tackle science and engineering problems at the center of its announcements. Talks, Birds of a Feather (BoF) sessions, and meetups across the event focused on how to run agent workloads efficiently. One BoF brought together university and public HPC centers to discuss how to operate inference services and agents. Much of that discussion centered on serving open models on existing GPUs and how to bill users for it, and the Swiss National Supercomputing Centre (CSCS) described how it is developing Model Context Protocol (MCP) interfaces for its supercomputers. Ways to handle agents were being actively discussed at every layer: infrastructure, hardware, and software.
+That spot was taken by agentic AI. NVIDIA put agents that tackle science and engineering problems at the center of its announcements. Talks, Birds of a Feather (BoF) sessions, and meetups across the event focused on how to run agent workloads efficiently. One BoF brought together university and public HPC centers to discuss how to operate inference services and agents. Much of that discussion centered on serving open models on existing GPUs and how to bill users for it, and the Swiss National Supercomputing Centre (CSCS) described how it is developing Model Context Protocol (MCP) interfaces for its supercomputers.
 
 The attendees were just as varied. Students, infrastructure managers at universities and public institutions, data center and infrastructure providers from around the world, and engineers from semiconductor companies all came together to talk.
 
@@ -65,11 +65,11 @@ The attendees were just as varied. Students, infrastructure managers at universi
 
 On November 18, the second day of the exhibition, HyperAccel CFO Joonyeon Kim took the booth-talk stage at the Lablup (Backend.AI) booth (#4630) and spoke on "Redefining AI Infrastructure Through Token Efficiency." During the exhibition, Lablup hosted a series of roughly 15-minute talks from AI infrastructure companies and organizations at its booth, and HyperAccel was one of them.
 
-The message was the talk's subtitle: "More Tokens. Less Power. Lower Cost." As inference becomes the center of AI computing, power has become what holds data centers back, so the yardstick for infrastructure should be tokens per watt and per dollar. HyperAccel's LPU uses LPDDR5X instead of High Bandwidth Memory (HBM) to deliver large memory capacity and high inference efficiency within 250W. In internal benchmarks on Qwen3-32B and Llama3-70B, it delivered more than 3.5x higher token throughput per watt and per dollar than a system built on NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.
+The message was the talk's subtitle: "More Tokens. Less Power. Lower Cost." As inference becomes the center of AI computing, power has become the main bottleneck to scaling data centers, so infrastructure needs to be measured in tokens per watt and per dollar. HyperAccel's LPU uses LPDDR5X instead of High Bandwidth Memory (HBM) to deliver large memory capacity and high inference efficiency within 250W. In internal benchmarks on Qwen3-32B and Llama3-70B, it delivered more than 3.5x higher token throughput per watt and per dollar than a system built on NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.
 
 The talk also stressed that hardware alone is not enough. BERTHA is a PCIe card that plugs into standard servers, and with an OpenAI-compatible API and vLLM, existing services can move over as they are. It also introduced the work under way with Lablup to run LPU and GPU workloads side by side on one platform in Backend.AI. The talk closed with a live inference demo from BERTHA servers running in Korea and a call for partners among server, cloud, and AI infrastructure companies.
 
-### 2. BERTHA Live Demo: Real-Time Inference in Front of Visitors
+### 2. BERTHA Live Demo: Real-Time Chat and Batch Inference
 
 {{< pair >}}
 ![A demo server fitted with several blue BERTHA PCIe cards, next to a BERTHA chip display](images/sc26-bertha-server.webp "A server with eight BERTHA cards")
@@ -89,31 +89,31 @@ Many visitors came by the booth over the three days. They came from around 15 co
 
 ## AI Chip Trends Seen Through Booth Questions
 
-Looking back at three days of booth questions, the same concerns came up again and again, regardless of industry. The shared interests behind the questions were more interesting than any single question.
+Looking back at three days of booth questions, the same concerns came up again and again, regardless of industry.
 
 ### 1. A Focus on Memory Capacity
 
 The questions we heard most were "How much memory does the board have in total?" and "How large a model can it hold?" Almost every visitor, whatever their industry, asked this before asking about performance numbers.
 
-Behind these questions was the growing range of model sizes. The models visitors use ranged from large models with hundreds of billions of parameters to small ones, and visitors started by working out how many chips they would need to run their model. Even if a single chip computes quickly, a model that must be split across chips needs many of them, and servers and costs rise accordingly. One server manufacturer asked whether a server with 16 devices on PCIe would pay off, a question that also came from wanting to fit a large model in a single server.
+This came down to how widely visitors' model sizes varied. The models they use ranged from large models with hundreds of billions of parameters to small ones, and most started by working out how many chips they would need to run their own model. Even if a single chip computes quickly, a model that must be split across chips needs many of them, and servers and costs rise accordingly. One server manufacturer asked whether a server with 16 devices on PCIe would pay off, a question that also came from wanting to fit a large model in a single server.
 
-Talk about agent workloads followed the same line. As agents call tools and handle long contexts, the tokens and memory a single task uses keep growing together. Some visitors asked how many concurrent requests a system could handle for a model of a given size. Because memory must hold not only the model weights but also the KV cache that builds up for each request, memory capacity translates directly into how many requests can be served at once.
+Many visitors also asked about memory with agent workloads in mind. As agents call tools and handle long contexts, the tokens and memory a single task uses keep growing together. Some visitors asked how many concurrent requests a system could handle for a model of a given size. Because memory must hold not only the model weights but also the KV cache that builds up for each request, memory capacity translates directly into how many requests can be served at once.
 
 ### 2. Why People Look Beyond GPUs: Cost, Security, and On-Premises
 
-"Most people would just use the latest NVIDIA GPUs. Do you think you can compete in this market?" We heard this from many visitors. Interestingly, visitors often raised the topic themselves. They were already looking for alternatives to GPUs themselves.
+"Most people would just use the latest NVIDIA GPUs. Do you think you can compete in this market?" We heard this from many visitors. Surprisingly, visitors often brought this up themselves. Many were already looking for alternatives to GPUs on their own.
 
-Their reasons varied. Universities and research institutes said GPUs are too expensive and draw too much power. Public and energy-sector institutions said security requires them to run LLMs in their own facilities (on-premises) rather than in an external cloud. A Korean public institution also told us it is considering running LLMs on-premises because it cannot send sensitive data outside.
+When we asked why, each organization had its own situation. Universities and research institutes said GPUs are too expensive and draw too much power. Public and energy-sector institutions said security requires them to run LLMs in their own facilities (on-premises) rather than in an external cloud. A Korean public institution also told us it is considering running LLMs on-premises because it cannot send sensitive data outside.
 
-In the end, the more an organization cares about security, the more it wants to run LLMs inside its own facilities instead of handing them to an external cloud. But on-premises infrastructure cannot add resources on demand the way a cloud can. It has to handle the inference it needs within the power and cooling it already has and a fixed budget. So for these organizations, a chip with high performance per watt and per dollar that fits straight into existing facilities matters more than the fastest chip. On-premises demand that started with security is changing how chips are chosen.
+In the end, security-sensitive organizations have a hard time handing LLMs over to an external cloud. Because on-premises setups cannot add resources on demand the way a cloud can, they have to handle their inference within existing power, cooling, and budget limits. As a result, they look closely at chips with high performance per watt and per dollar that fit straight into existing facilities, just as much as peak raw speed. In that sense, on-premises demand driven by security is changing how chips are chosen.
 
 ### 3. A Focus on Multi-Chip: How to Connect Chip to Chip
 
-As expected at an HPC event, many questions were about multiple chips working together rather than the specs of one chip. Compared with AI infrastructure events, this was the clearest difference we felt at SC26.
+As expected at an HPC event, an especially large number of questions focused on how multiple chips work together. Compared with AI infrastructure events, this was the clearest difference we felt at SC26.
 
-Graduate students and corporate researchers working on interconnects came by especially often. They asked how chips communicate with each other inside a server, how fast peer-to-peer (P2P) communication between chips is, and whether chips can connect beyond a single server to others. Visits from companies that build PCIe boards and servers also stood out. They did more than ask about BERTHA; some turned the pitch around and proposed putting BERTHA into their own PCIe boards or servers. Fitting many cards into one system is their business.
+Graduate students and corporate researchers working on interconnects came by especially often, mainly asking how chips communicate inside a server, how fast peer-to-peer (P2P) communication is, and whether chips can connect across multiple servers. Visits from companies that build PCIe boards and servers also stood out. After checking BERTHA's specs, several proposed putting BERTHA into their own PCIe boards or servers, since packing many cards into a single system is their core business.
 
-In short, as models grow and the number of concurrent requests rises, less and less inference finishes on a single chip. Inference performance depends not only on the speed of one chip but on how efficiently many chips are connected and combined. The people who research chips and the people who build systems were all looking at what happens between chips.
+In short, as models grow and concurrent requests rise, less and less inference finishes on a single chip. Overall performance now depends just as much on how efficiently multiple chips are connected and combined as on single-chip speed. Both the researchers and the system vendors we met at the booth paid close attention to chip-to-chip interconnects.
 
 ### 4. Software Is the Barrier to Adoption
 
@@ -121,15 +121,15 @@ Even at an HPC event, visitors asked about software as much as hardware specs. A
 
 The most common questions were which serving frameworks we support and how quickly we support the latest models. Companies with their own models, such as healthcare companies, most wanted to know whether they could run those models themselves. Many also asked to try it themselves. Several visitors wanted to run their own model through a remote Proof of Concept (PoC) before buying chips, and some wanted to build a workstation for personal use.
 
-In the end, what mattered most to people who buy and use chips was how easily they could adopt a new chip while keeping their current services running. The starting point is not the chip but the serving framework they already use. It reminded me once again that a chip company cannot stop at hardware; it has to think all the way up to the top serving layer, such as vLLM and SGLang.
+In the end, what mattered most to people adopting a new chip was how easily they could bring it in while keeping their current services running. That is why their evaluation starts with the serving framework they already use. It reminded me once again that even a chip company has to pay close attention all the way up to top-level serving frameworks such as vLLM and SGLang.
 
 ### 5. Beyond Design to the Supply Chain
 
-As the last day of the exhibition approached, questions shifted from technology to supply. They were questions about what needs to be in place to actually bring chips in.
+As the last day of the exhibition approached, we got more questions about supply and production readiness from visitors considering actual deployment.
 
 The topic that came up most was memory. For a chip with large memory capacity, many visitors asked whether enough memory could be secured on time. One company even proposed a partnership, offering to handle memory sourcing for us. Production readiness came up too. Like a semiconductor distributor who said production would need to begin before we could work together, many treated production as a precondition for partnership. Some saw being a Korean company as an advantage, saying that having a semiconductor supply ecosystem, including memory and foundry, close at hand should help.
 
-Looking back, visitors' interest did not stop at chip design; it extended to the entire semiconductor infrastructure that actually produces the chip. However good the architecture, if memory supply, production, or any part of the supply chain gets stuck, the chip never reaches the field. It brought home that semiconductors capable of handling the AI of the future can only come about when all of these processes work together on top of a good design.
+Looking back, visitors' interest went beyond chip design to the wider supply chain needed to produce the chip. No matter how good the architecture is, a bottleneck in memory sourcing or manufacturing makes it hard to supply chips on time. It brought home that turning an AI semiconductor into something used in the field takes reliable memory sourcing and mass-production readiness alongside a good design.
 
 ## Introducing the LPU: HyperAccel's Answer to These Trends
 
@@ -141,21 +141,21 @@ HyperAccel answers these concerns with the LPU BERTHA. For more on the LPU, see 
 
 BERTHA carries 192GB of LPDDR5X memory per card. This number drew the biggest reaction at the booth. A single card can hold models up to 70B, and several cards together can run even larger models.
 
-Ample memory does more than hold the model. With room left after loading the model weights, it can hold the KV cache that builds up for each request, which raises the number of requests served at once. That is also what let us show batch inference processing 64 requests at once in the booth demo.
+With plenty of memory, room remains even after loading the model weights. That space can hold the KV cache that builds up for each request, raising the number of requests served at once. That is also why we were able to show batch inference handling 64 requests at once in the booth demo.
 
 ### 2. On-Premises: 250W That Fits Existing Facilities
 
 BERTHA has a Thermal Design Power (TDP) of 250W per card. It runs comfortably on air cooling, so it can go straight into the data centers and research facilities you already operate, without adding equipment such as liquid cooling.
 
-This matters for organizations that must run LLMs in their own facilities for security reasons. They can run inference services within the power and cooling they already have, without sending data outside. This is also the market HyperAccel is focused on: the many organizations that do not or cannot use the latest GPUs because of cost, power, or security.
+This matters for organizations that must run LLMs in their own facilities for security reasons. They can run inference services within the power and cooling they already have, without sending data outside. Organizations that find it difficult to adopt the latest GPUs due to cost, power, or security constraints are the primary fit for BERTHA.
 
 ### 3. Multi-Chip: Connecting Chips and Servers over Standard PCIe
 
 BERTHA cards in a server communicate with each other over PCIe Gen5. Server-to-server communication is also supported, and we are implementing a range of modern parallelism techniques in software, including tensor parallelism (TP) and expert parallelism (EP). As models grow past one card or one server, they can scale out the same way.
 
-BERTHA is a standard PCIe card, so it is not tied to any particular server vendor. It fits into systems from partners that build PCIe boards and servers, and we supply it both as cards and as servers.
+BERTHA is a standard PCIe card, so it is not tied to any particular server vendor. It fits into systems from partners that build PCIe boards and servers, and we supply it both as standalone cards and as complete servers.
 
-### 4. Software: Keep Your Services, Change Only the Chip
+### 4. Software: Full-Stack Support from vLLM to Legato
 
 HyperAccel develops a full software stack, from the hardware up to the serving framework. We support vLLM as a serving framework, with SGLang support planned, and provide an OpenAI-compatible API, so applications can move to BERTHA without code changes.
 
@@ -163,9 +163,9 @@ We can support a wide range of models built on the latest LLM architectures, and
 
 ## Closing Thoughts
 
-SC26 was a place where we saw, again and again, what hardware needs in order to run agentic AI as a real service. Every question we received at the booth, about memory, power, connections between chips, software, and the supply chain, was part of working out that answer together.
+SC26 gave us a firsthand look at what hardware needs in order to run agentic AI as a real service. From memory and power to chip-to-chip interconnects, software, and the supply chain, the questions we heard at the booth lined up closely with the problems we are working on.
 
-HyperAccel will answer the questions we heard on the floor with its LPU technology, and will keep delivering efficient AI inference solutions to the global AI infrastructure market.
+We will keep feeding the questions and requirements we heard on the floor back into our hardware and software, building LPU inference infrastructure that teams can run in production without unnecessary friction.
 
 For questions about BERTHA's technical specifications or adopting LPU-based inference infrastructure, please contact us through the [HyperAccel official channel](https://hyperaccel.ai/contact/).
 
