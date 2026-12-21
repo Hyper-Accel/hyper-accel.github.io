@@ -15,7 +15,7 @@ comments: true
 
 Hello, I'm Ryeowook Ko. I build compilers for the LLM Processing Unit (LPU) at HyperAccel.
 
-LLM inference is no longer a new topic. In 2026 the question is not "Can we run it?" but "How much can we run, how cheaply, and for how long?" As agents call tools and move through long contexts, the number of tokens a single task consumes has grown sharply. The center of gravity in AI infrastructure is shifting from training to inference, and data centers that try to grow now hit the limits of power and cooling before they run short of chips.
+LLM inference is no longer a new topic. People who run AI infrastructure no longer ask "Can we run it?" but "How much can we run, how cheaply, and for how long?" As agents call tools and move through long contexts, the number of tokens a single task consumes has grown sharply. The center of gravity in AI infrastructure is shifting from training to inference, and data centers that try to grow now hit the limits of power and cooling before they run short of chips.
 
 High Performance Computing (HPC) is no different. Research institutes and universities that have long run scientific simulations on supercomputers now need to run LLM inference as an always-on service right next to them. Public institutions that cannot send data outside want to run models inside their own facilities. How many tokens you can get out of a fixed budget of power, cooling, and money, in other words tokens per watt and per dollar, has become the yardstick for choosing infrastructure.
 
@@ -52,7 +52,7 @@ There were still plenty of cooling vendors. But the mood was different from SC24
 
 That spot was taken by agentic AI. NVIDIA put agents that tackle science and engineering problems at the center of its announcements. Talks, Birds of a Feather (BoF) sessions, and meetups across the event focused on how to run agent workloads efficiently. One BoF brought together university and public HPC centers to discuss how to operate inference services and agents. Much of that discussion centered on serving open models on existing GPUs and how to bill users for it, and the Swiss National Supercomputing Centre (CSCS) described how it is developing Model Context Protocol (MCP) interfaces for its supercomputers. Ways to handle agents were being actively discussed at every layer: infrastructure, hardware, and software.
 
-The attendees were just as varied. Students, infrastructure managers at universities and public institutions, data center and infrastructure providers from around the world, and engineers from semiconductor companies all came together to talk. We cover the questions they brought to the HyperAccel booth later in this post.
+The attendees were just as varied. Students, infrastructure managers at universities and public institutions, data center and infrastructure providers from around the world, and engineers from semiconductor companies all came together to talk.
 
 ## HyperAccel at SC26: A Talk and a Live Demo
 
@@ -67,7 +67,7 @@ On November 18, the second day of the exhibition, HyperAccel CFO Joonyeon Kim to
 
 The message was the talk's subtitle: "More Tokens. Less Power. Lower Cost." As inference becomes the center of AI computing, power has become what holds data centers back, so the yardstick for infrastructure should be tokens per watt and per dollar. HyperAccel's LPU uses LPDDR5X instead of High Bandwidth Memory (HBM) to deliver large memory capacity and high inference efficiency within 250W. In internal benchmarks on Qwen3-32B and Llama3-70B, it delivered more than 3.5x higher token throughput per watt and per dollar than a system built on NVIDIA RTX PRO 6000 Blackwell Server Edition GPUs.
 
-BERTHA is a PCIe card that plugs into standard servers, and with an OpenAI-compatible API and vLLM, existing services can move over as they are. HyperAccel is also working with Lablup to run LPU and GPU workloads side by side on one platform in Backend.AI. The talk closed with a live inference demo from BERTHA servers running in Korea and a call for partners among server, cloud, and AI infrastructure companies.
+The talk also stressed that hardware alone is not enough. BERTHA is a PCIe card that plugs into standard servers, and with an OpenAI-compatible API and vLLM, existing services can move over as they are. It also introduced the work under way with Lablup to run LPU and GPU workloads side by side on one platform in Backend.AI. The talk closed with a live inference demo from BERTHA servers running in Korea and a call for partners among server, cloud, and AI infrastructure companies.
 
 ### 2. BERTHA Live Demo: Real-Time Inference in Front of Visitors
 
